@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c645c">
-<title>CMB Energy TEST 3.2 | 4 profiler</title>
+<title>CMB Energy TEST 3.3 | 4 profiler</title>
 <style>
 :root{font:16px system-ui,-apple-system,sans-serif;color:#16364b;background:#eef5f8;color-scheme:light}
 *{box-sizing:border-box}body{margin:0}header{padding:22px 16px;background:#086d63;color:white}
@@ -18,17 +18,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .profile-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.profile-buttons button{margin:0}.profile-buttons button[aria-pressed=true]{background:#075f57}
 small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}summary{cursor:pointer;font-weight:650}
 @media(max-width:420px){.profile-buttons{grid-template-columns:1fr}main{padding:10px}.card{padding:14px}}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c9dbe5;display:flex;justify-content:center;z-index:5;padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom))}.bottomnav button{margin:0;background:transparent;color:#28536b;border-radius:8px;padding:8px 4px;min-width:0;flex:1;max-width:145px;font-size:12px}.bottomnav button[aria-current=page]{background:#dff3ee;color:#075f57}.page[hidden]{display:none!important}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpis div{background:#eaf4f8;border-radius:10px;padding:12px}#profileHeader{font-weight:700} .vehicle-hero{display:block;width:100%;max-height:270px;object-fit:cover;border-radius:14px;background:#dfeef5;margin:12px 0}.vehicle-caption{font-size:12px;color:#537284}.upload-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.upload-row button{margin:0} </style>
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c9dbe5;display:flex;justify-content:center;z-index:5;padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom))}.bottomnav button{margin:0;background:transparent;color:#28536b;border-radius:8px;padding:8px 4px;min-width:0;flex:1;max-width:145px;font-size:12px}.bottomnav button[aria-current=page]{background:#dff3ee;color:#075f57}.page[hidden]{display:none!important}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpis div{background:#eaf4f8;border-radius:10px;padding:12px}#profileHeader{font-weight:700} .vehicle-hero{display:block;width:100%;max-height:270px;object-fit:cover;border-radius:14px;background:#dfeef5;margin:12px 0}.vehicle-caption{font-size:12px;color:#537284}.upload-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.upload-row button{margin:0} 
+#page-home .card{background:#172b42;color:#f2f7ff;border:1px solid #0b947c}
+#page-home .card .muted,#page-home .vehicle-caption{color:#b6cad8}
+#page-home .kpis div{background:#243d55;color:#fff}
+#page-home .vehicle-hero{width:88%;max-width:520px;max-height:330px;height:auto;object-fit:contain;object-position:center;background:transparent;border-radius:0;margin:12px auto 16px}
+#page-car .vehicle-hero{width:88%;max-width:520px;max-height:330px;height:auto;object-fit:contain;object-position:center;background:transparent;margin:12px auto}
+#page-home .notice{background:#284359;color:#e7f3f6}
+</style>
 </head>
 <body>
-<header><div><h1>⚡ CMB Energy TEST</h1><div>4 separate testprofiler · version TEST 3.2</div></div></header>
+<header><div><h1>⚡ CMB Energy TEST</h1><div>4 separate testprofiler · version TEST 3.3</div></div></header>
 <main>
-<section class="page" id="page-home"><div class="card"><h2>🏠 Hjem</h2><p id="homePerson"></p><img id="homeVehicleImage" class="vehicle-hero" alt="Illustrativt bilbillede"><p class="vehicle-caption" id="homeVehicleCaption">Illustrativt bilbillede, ikke nødvendigvis præcis model.</p><p class="notice">TEST 3.2: Data er kun lokale testregistreringer. Ingen bil- eller laderforbindelse er aktiv.</p><div class="kpis"><div><strong id="homeKwh">0 kWh</strong><br><small>Opladet i test</small></div><div><strong id="homeCost">Ukendt</strong><br><small>Registreret pris</small></div></div><p id="homeCount"></p></div></section>
+<section class="page" id="page-home"><div class="card"><h2>🏠 Hjem</h2><p id="homePerson"></p><img id="homeVehicleImage" class="vehicle-hero" alt="Illustrativt bilbillede"><p class="vehicle-caption" id="homeVehicleCaption">Illustrativt bilbillede, ikke nødvendigvis præcis model.</p><p class="notice">TEST 3.3: Data er kun lokale testregistreringer. Ingen bil- eller laderforbindelse er aktiv.</p><div class="kpis"><div><strong id="homeKwh">0 kWh</strong><br><small>Opladet i test</small></div><div><strong id="homeCost">Ukendt</strong><br><small>Registreret pris</small></div></div><p id="homeCount"></p></div></section>
 <section class="page" id="page-car" hidden><div class="card"><h2>🚗 Min elbil</h2><p id="carPerson"></p><p>Bilens mærke er knyttet til testprofilen. Den præcise model kan ændres under Indstillinger.</p><p id="carDetail"></p><img id="carVehicleImage" class="vehicle-hero" alt="Illustrativt bilbillede"><p class="vehicle-caption">Illustrativt billede, medmindre eget foto er valgt.</p><p class="muted">Batteriprocent, rækkevidde og ladestatus kan først vises automatisk, når en godkendt bilintegration er etableret.</p></div></section>
 <section class="page" id="page-charge" hidden>
 <section class="card"><p class="notice"><strong>Kun test.</strong> Denne side er ikke forbundet med ladestandere eller biler. Ingen oplysninger sendes til en server. Din normale CMB Energy ændres ikke.</p>
 <h2>Vælg testperson</h2><div id="profiles" class="profile-buttons"></div><p id="selected" aria-live="polite"></p>
-<label for="vehiclePhoto">Eget bilbillede (valgfrit, JPG/PNG/WebP, maks. 600 KB)</label><input type="file" id="vehiclePhoto" accept="image/jpeg,image/png,image/webp"><div class="upload-row"><button type="button" class="secondary" id="removeVehiclePhoto">Brug standardbillede</button></div><p id="vehiclePhotoMessage" aria-live="polite"></p>
+<label for="vehiclePhoto">Eget bilbillede med automatisk baggrundsfjernelse (JPG/PNG/WebP, maks. 15 MB)</label><input type="file" id="vehiclePhoto" accept="image/jpeg,image/png,image/webp"><div class="upload-row"><button type="button" class="secondary" id="removeVehiclePhoto">Brug standardbillede</button></div><p id="vehiclePhotoMessage" aria-live="polite"></p><small>AI-modellen downloades ved første brug. Billedbehandlingen sker på enheden. Det færdige billede gemmes kun lokalt. Baggrundsfjernelse bruger IMG.LY (AGPL-3.0).</small>
 <label for="carModel">Bilmodel (valgfri, udfyld når den kendes)</label><input id="carModel" maxlength="80" placeholder="Fx EV6, EQB eller Enyaq 80">
 <label for="chargerModel">Præcis ladermodel (valgfri)</label><input id="chargerModel" maxlength="100" placeholder="Fx Terra AC W11 eller Wall Connector Gen 3">
 <label for="tariff">Samlet elpris i kr./kWh (valgfri, kun overslag)</label><input id="tariff" type="number" min="0" max="20" step="0.01" placeholder="Fx 1,85">
@@ -148,17 +155,35 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
       $('history').append(div);
     }
   }
+  let processingPhoto=false;
   $('vehiclePhoto').addEventListener('change',async event=>{
-    const file=event.target.files?.[0];if(!file)return;
-    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>600000){$('vehiclePhotoMessage').textContent='Vælg JPG, PNG eller WebP på højst 600 KB.';event.target.value='';return;}
-    const id=current;
+    const file=event.target.files?.[0];if(!file||processingPhoto)return;
+    const message=$('vehiclePhotoMessage'),id=current;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024){message.textContent='Vælg JPG, PNG eller WebP på højst 15 MB.';event.target.value='';return;}
+    processingPhoto=true;$('vehiclePhoto').disabled=true;$('removeVehiclePhoto').disabled=true;
+    message.textContent='Henter AI-model og fjerner baggrunden. Første gang kan tage flere minutter…';
+    let tempUrl=null;
     try{
-      const url=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
-      if(typeof url!=='string'||!url.startsWith('data:image/'))throw Error('Ugyldigt billede');
+      tempUrl=URL.createObjectURL(file);
+      const image=new Image();image.src=tempUrl;
+      await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error('Billedet kunne ikke åbnes.'))});
+      const scale=Math.min(1,1024/Math.max(image.naturalWidth,image.naturalHeight));
+      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+      const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas er ikke tilgængelig.');
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      const prepared=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!prepared)throw Error('Billedet kunne ikke forberedes.');
+      const module=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+      const removeBackground=module.removeBackground||module.default;
+      if(typeof removeBackground!=='function')throw Error('AI-modulet blev ikke indlæst.');
+      const transparent=await removeBackground(prepared,{model:'small'});
+      if(!(transparent instanceof Blob))throw Error('Intet resultat fra AI-modellen.');
+      const url=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(transparent)});
+      if(typeof url!=='string'||!url.startsWith('data:image/'))throw Error('Ugyldigt billede.');
       const data=read(id);data.setup.photo=url;save(id,data);
-      if(current===id){render();$('vehiclePhotoMessage').textContent='Eget bilbillede gemt lokalt.';}
-    }catch{$('vehiclePhotoMessage').textContent='Billedet kunne ikke gemmes. Prøv et mindre billede.';}
-    event.target.value='';
+      if(current===id){render();message.textContent='Baggrunden er fjernet, og bilen vises større på appens baggrund.';}
+    }catch(e){message.textContent='Kunne ikke fjerne baggrunden. Det tidligere billede er bevaret. Prøv igen på Wi-Fi. '+(e.message||'');}
+    finally{if(tempUrl)URL.revokeObjectURL(tempUrl);processingPhoto=false;$('vehiclePhoto').disabled=false;$('removeVehiclePhoto').disabled=false;event.target.value='';}
   });
   $('removeVehiclePhoto').addEventListener('click',()=>{const data=read(current);delete data.setup.photo;save(current,data);render();$('vehiclePhotoMessage').textContent='Standardbillede valgt.'});
   $('saveSetup').addEventListener('click',()=>{
