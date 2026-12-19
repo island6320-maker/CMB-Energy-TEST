@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c645c">
-<title>CMB Energy TEST 3.0 | 4 profiler</title>
+<title>CMB Energy TEST 3.1 | 4 profiler</title>
 <style>
 :root{font:16px system-ui,-apple-system,sans-serif;color:#16364b;background:#eef5f8;color-scheme:light}
 *{box-sizing:border-box}body{margin:0}header{padding:22px 16px;background:#086d63;color:white}
@@ -21,9 +21,9 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c9dbe5;display:flex;justify-content:center;z-index:5;padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom))}.bottomnav button{margin:0;background:transparent;color:#28536b;border-radius:8px;padding:8px 4px;min-width:0;flex:1;max-width:145px;font-size:12px}.bottomnav button[aria-current=page]{background:#dff3ee;color:#075f57}.page[hidden]{display:none!important}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpis div{background:#eaf4f8;border-radius:10px;padding:12px}#profileHeader{font-weight:700}</style>
 </head>
 <body>
-<header><div><h1>⚡ CMB Energy TEST</h1><div>4 separate testprofiler · version TEST 3.0</div></div></header>
+<header><div><h1>⚡ CMB Energy TEST</h1><div>4 separate testprofiler · version TEST 3.1</div></div></header>
 <main>
-<section class="page" id="page-home"><div class="card"><h2>🏠 Hjem</h2><p id="homePerson"></p><p class="notice">TEST 3.0: Data er kun lokale testregistreringer. Ingen bil- eller laderforbindelse er aktiv.</p><div class="kpis"><div><strong id="homeKwh">0 kWh</strong><br><small>Opladet i test</small></div><div><strong id="homeCost">Ukendt</strong><br><small>Registreret pris</small></div></div><p id="homeCount"></p></div></section>
+<section class="page" id="page-home"><div class="card"><h2>🏠 Hjem</h2><p id="homePerson"></p><p class="notice">TEST 3.1: Data er kun lokale testregistreringer. Ingen bil- eller laderforbindelse er aktiv.</p><div class="kpis"><div><strong id="homeKwh">0 kWh</strong><br><small>Opladet i test</small></div><div><strong id="homeCost">Ukendt</strong><br><small>Registreret pris</small></div></div><p id="homeCount"></p></div></section>
 <section class="page" id="page-car" hidden><div class="card"><h2>🚗 Min elbil</h2><p id="carPerson"></p><p>Bilens mærke er knyttet til testprofilen. Den præcise model kan ændres under Indstillinger.</p><p id="carDetail"></p><p class="muted">Batteriprocent, rækkevidde og ladestatus kan først vises automatisk, når en godkendt bilintegration er etableret.</p></div></section>
 <section class="page" id="page-charge" hidden>
 <section class="card"><p class="notice"><strong>Kun test.</strong> Denne side er ikke forbundet med ladestandere eller biler. Ingen oplysninger sendes til en server. Din normale CMB Energy ændres ikke.</p>
@@ -31,6 +31,12 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
 <label for="carModel">Bilmodel (valgfri, udfyld når den kendes)</label><input id="carModel" maxlength="80" placeholder="Fx EV6, EQB eller Enyaq 80">
 <label for="chargerModel">Præcis ladermodel (valgfri)</label><input id="chargerModel" maxlength="100" placeholder="Fx Terra AC W11 eller Wall Connector Gen 3">
 <label for="tariff">Samlet elpris i kr./kWh (valgfri, kun overslag)</label><input id="tariff" type="number" min="0" max="20" step="0.01" placeholder="Fx 1,85">
+<label for="postcode">Postnummer (valgfrit, 4 cifre)</label><input id="postcode" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Fx 6200">
+<label for="supplier">Elselskab</label><input id="supplier" maxlength="80" placeholder="Fx Norlys, OK eller Andel Energi">
+<label for="gridCompany">Netselskab (hvis kendt)</label><input id="gridCompany" maxlength="80" placeholder="Fx N1 eller Radius">
+<label for="agreement">Elaftale</label><input id="agreement" maxlength="100" placeholder="Fx variabel timepris">
+<label for="connectionMethod">Status for dataforbindelse</label><select id="connectionMethod"><option value="manual">Manuel test / ingen integration</option><option value="investigating">Undersøger API eller OCPP</option><option value="export">CSV-eksport tilgængelig</option></select>
+<p class="muted">Postnummer er frivilligt og er ikke en fuld adresse. Der hentes ingen automatisk elpris eller biloplysninger endnu. Indtast ikke loginoplysninger.</p>
 <button id="saveSetup" type="button">Gem testoplysninger</button><p id="status" aria-live="polite"></p>
 </section>
 <section class="card"><h2>Forbindelsesstatus</h2><p id="connection"></p><p class="muted">Direkte tilslutning kræver en dokumenteret og godkendt adgangsmetode for den konkrete lader. Vi indsamler ikke login, adgangskoder eller tokens her.</p></section>
@@ -46,7 +52,7 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
 <details><summary>Administrér testdata</summary><button id="clear" class="danger" type="button">Slet kun denne persons testdata</button></details>
 </section></section>
 <section class="page" id="page-stats" hidden><div class="card"><h2>📊 Statistik</h2><p id="statPerson"></p><div class="kpis"><div><strong id="statKwh">0</strong><br><small>kWh</small></div><div><strong id="statCount">0</strong><br><small>Opladninger</small></div></div><p id="statCost"></p><div id="statMonths"></div></div></section>
-<section class="page" id="page-settings" hidden><div class="card"><h2>⚙️ Indstillinger</h2><p>Vælg testperson og gem bilmodel, ladermodel og en vejledende elpris under Opladning. Prisen er et simpelt overslag, ikke en Norlys/N1-tarifberegning.</p><p>Testprofilerne er adskilt i denne browser, men er ikke rigtige brugerkonti.</p><p>ABB og Tesla kan endnu ikke hente kWh automatisk.</p></div></section>
+<section class="page" id="page-settings" hidden><div class="card"><h2>⚙️ Indstillinger</h2><p>Vælg testperson og gem bilmodel, ladermodel og en vejledende elpris under Opladning. Prisen er et simpelt overslag, ikke en Norlys/N1-tarifberegning.</p><p>Testprofilerne er adskilt i denne browser, men er ikke rigtige brugerkonti.</p><p id="settingsSummary"></p><p>ABB og Tesla kan endnu ikke hente kWh automatisk.</p></div></section>
 <small>Hver persons data gemmes under sin egen nøgle i browseren. De synkroniseres ikke mellem telefoner og er ikke beskyttet af brugerlogin. Del derfor ikke enheder, og brug ikke dette som et rigtigt flerbrugersystem. Eksportér CSV som sikkerhedskopi.</small>
 </main>
 <nav class="bottomnav" aria-label="Hovedmenu"><button type="button" data-page="home">🏠<br>Hjem</button><button type="button" data-page="car">🚗<br>Min elbil</button><button type="button" data-page="charge">🔌<br>Opladning</button><button type="button" data-page="stats">📊<br>Statistik</button><button type="button" data-page="settings">⚙️<br>Indstillinger</button></nav>
@@ -101,7 +107,11 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
     $('carModel').value=data.setup.carModel||'';
     $('chargerModel').value=data.setup.chargerModel||'';
     $('tariff').value=data.setup.tariff??'';
-    $('connection').textContent='Status: Manuel registrering/CSV-eksport. Automatisk forbindelse til '+p.charger+' er ikke etableret.';
+    for(const id of ['postcode','supplier','gridCompany','agreement'])$(id).value=data.setup[id]||'';
+    $('connectionMethod').value=['manual','investigating','export'].includes(data.setup.connectionMethod)?data.setup.connectionMethod:'manual';
+    const mode=data.setup.connectionMethod||'manual';
+    const label=mode==='export'?'CSV-eksport undersøgt':mode==='investigating'?'API/OCPP undersøges':'Manuel test';
+    $('connection').textContent='Status: '+label+'. Automatisk forbindelse til '+p.charger+' er ikke etableret.';
     $('status').textContent='';$('feedback').textContent='';
     const sessions=data.sessions.slice().sort((a,b)=>b.start.localeCompare(a.start));
     const total=sessions.reduce((n,x)=>n+x.kwh,0);
@@ -110,6 +120,7 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
     $('summary').textContent=sessions.length+' opladninger · '+format(total)+' kWh · '+known+' med faktisk pris ('+format(paid)+' kr.)';
     $('homePerson').textContent=p.name+' · '+p.car+' · '+p.charger;
     $('carPerson').textContent=p.name+' · '+p.car;
+    $('settingsSummary').textContent='Valgt profil: '+p.name+' · Postnummer: '+(data.setup.postcode||'ikke oplyst')+' · Elselskab: '+(data.setup.supplier||'ikke oplyst')+' · Netselskab: '+(data.setup.gridCompany||'ikke oplyst')+' · Elaftale: '+(data.setup.agreement||'ikke oplyst');
     $('carDetail').textContent='Bilmodel: '+(data.setup.carModel||'Ikke oplyst')+' · Hjemmelader: '+p.charger+' ('+(data.setup.chargerModel||'model ukendt')+')';
     $('homeKwh').textContent=format(total)+' kWh';
     $('homeCost').textContent=known?format(paid)+' kr.':'Ukendt';
@@ -134,8 +145,11 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
   $('saveSetup').addEventListener('click',()=>{
     const data=read(current),raw=$('tariff').value.trim(),tariff=raw===''?null:Number(raw);
     if(tariff!==null&&(!Number.isFinite(tariff)||tariff<0||tariff>20)){$('status').textContent='Elprisen skal være mellem 0 og 20 kr./kWh.';return;}
-    data.setup={carModel:$('carModel').value.trim(),chargerModel:$('chargerModel').value.trim(),tariff:raw};
-    save(current,data);$('status').textContent='Testoplysninger gemt på denne enhed.';
+    const postcode=$('postcode').value.trim();
+    if(postcode&&!/^[0-9]{4}$/.test(postcode)){$('status').textContent='Postnummer skal være 4 cifre, eller feltet skal være tomt.';return;}
+    data.setup={...data.setup,carModel:$('carModel').value.trim(),chargerModel:$('chargerModel').value.trim(),tariff:raw,
+      postcode,supplier:$('supplier').value.trim(),gridCompany:$('gridCompany').value.trim(),agreement:$('agreement').value.trim(),connectionMethod:$('connectionMethod').value};
+    save(current,data);render();$('status').textContent='Testoplysninger gemt på denne enhed.';
   });
   $('add').addEventListener('click',()=>{
     const start=$('start').value,end=$('end').value,kraw=$('kwh').value.trim(),kwh=Number(kraw);
