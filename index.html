@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c645c">
-<title>CMB Energy TEST | 4 profiler</title>
+<title>CMB Energy TEST 3.0 | 4 profiler</title>
 <style>
 :root{font:16px system-ui,-apple-system,sans-serif;color:#16364b;background:#eef5f8;color-scheme:light}
 *{box-sizing:border-box}body{margin:0}header{padding:22px 16px;background:#086d63;color:white}
 header>div,main{max-width:760px;margin:auto}h1{margin:0 0 6px;font-size:26px}h2{font-size:20px;margin:0 0 12px}
-main{padding:16px}.card{background:#fff;border:1px solid #d4e4ed;border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 3px 14px #0d35500c}
+main{padding:16px;padding-bottom:92px}.card{background:#fff;border:1px solid #d4e4ed;border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 3px 14px #0d35500c}
 label{display:block;font-weight:650;margin:12px 0 6px}input,select,button{font:inherit}input:not([type=checkbox]),select{display:block;width:100%;padding:12px;border:1px solid #a8c6d4;border-radius:10px;background:#fff;color:#17364c}
 button{background:#1872d6;border:0;border-radius:10px;padding:12px 16px;color:white;font-weight:700;cursor:pointer;margin:8px 5px 0 0}
 button.secondary{background:#e6f1fb;color:#14446d}button.danger{background:#fce7e7;color:#8e2525}
@@ -18,11 +18,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .profile-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.profile-buttons button{margin:0}.profile-buttons button[aria-pressed=true]{background:#075f57}
 small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}summary{cursor:pointer;font-weight:650}
 @media(max-width:420px){.profile-buttons{grid-template-columns:1fr}main{padding:10px}.card{padding:14px}}
-</style>
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c9dbe5;display:flex;justify-content:center;z-index:5;padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom))}.bottomnav button{margin:0;background:transparent;color:#28536b;border-radius:8px;padding:8px 4px;min-width:0;flex:1;max-width:145px;font-size:12px}.bottomnav button[aria-current=page]{background:#dff3ee;color:#075f57}.page[hidden]{display:none!important}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpis div{background:#eaf4f8;border-radius:10px;padding:12px}#profileHeader{font-weight:700}</style>
 </head>
 <body>
-<header><div><h1>⚡ CMB Energy TEST</h1><div>4 separate testprofiler · version TEST 2.0</div></div></header>
+<header><div><h1>⚡ CMB Energy TEST</h1><div>4 separate testprofiler · version TEST 3.0</div></div></header>
 <main>
+<section class="page" id="page-home"><div class="card"><h2>🏠 Hjem</h2><p id="homePerson"></p><p class="notice">TEST 3.0: Data er kun lokale testregistreringer. Ingen bil- eller laderforbindelse er aktiv.</p><div class="kpis"><div><strong id="homeKwh">0 kWh</strong><br><small>Opladet i test</small></div><div><strong id="homeCost">Ukendt</strong><br><small>Registreret pris</small></div></div><p id="homeCount"></p></div></section>
+<section class="page" id="page-car" hidden><div class="card"><h2>🚗 Min elbil</h2><p id="carPerson"></p><p>Bilens mærke er knyttet til testprofilen. Den præcise model kan ændres under Indstillinger.</p><p id="carDetail"></p><p class="muted">Batteriprocent, rækkevidde og ladestatus kan først vises automatisk, når en godkendt bilintegration er etableret.</p></div></section>
+<section class="page" id="page-charge" hidden>
 <section class="card"><p class="notice"><strong>Kun test.</strong> Denne side er ikke forbundet med ladestandere eller biler. Ingen oplysninger sendes til en server. Din normale CMB Energy ændres ikke.</p>
 <h2>Vælg testperson</h2><div id="profiles" class="profile-buttons"></div><p id="selected" aria-live="polite"></p>
 <label for="carModel">Bilmodel (valgfri, udfyld når den kendes)</label><input id="carModel" maxlength="80" placeholder="Fx EV6, EQB eller Enyaq 80">
@@ -41,12 +44,25 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
 <section class="card"><h2>Opladningshistorik</h2><p id="summary"></p><div id="history"></div>
 <button id="export" class="secondary" type="button">Eksportér denne persons CSV</button>
 <details><summary>Administrér testdata</summary><button id="clear" class="danger" type="button">Slet kun denne persons testdata</button></details>
-</section>
+</section></section>
+<section class="page" id="page-stats" hidden><div class="card"><h2>📊 Statistik</h2><p id="statPerson"></p><div class="kpis"><div><strong id="statKwh">0</strong><br><small>kWh</small></div><div><strong id="statCount">0</strong><br><small>Opladninger</small></div></div><p id="statCost"></p><div id="statMonths"></div></div></section>
+<section class="page" id="page-settings" hidden><div class="card"><h2>⚙️ Indstillinger</h2><p>Vælg testperson og gem bilmodel, ladermodel og en vejledende elpris under Opladning. Prisen er et simpelt overslag, ikke en Norlys/N1-tarifberegning.</p><p>Testprofilerne er adskilt i denne browser, men er ikke rigtige brugerkonti.</p><p>ABB og Tesla kan endnu ikke hente kWh automatisk.</p></div></section>
 <small>Hver persons data gemmes under sin egen nøgle i browseren. De synkroniseres ikke mellem telefoner og er ikke beskyttet af brugerlogin. Del derfor ikke enheder, og brug ikke dette som et rigtigt flerbrugersystem. Eksportér CSV som sikkerhedskopi.</small>
 </main>
+<nav class="bottomnav" aria-label="Hovedmenu"><button type="button" data-page="home">🏠<br>Hjem</button><button type="button" data-page="car">🚗<br>Min elbil</button><button type="button" data-page="charge">🔌<br>Opladning</button><button type="button" data-page="stats">📊<br>Statistik</button><button type="button" data-page="settings">⚙️<br>Indstillinger</button></nav>
 <script>
 (() => {
   'use strict';
+  let activePage='home';
+  function showPage(page){
+    activePage=page;
+    for(const name of ['home','car','charge','stats','settings']) $('page-'+name).hidden=name!==page;
+    for(const b of document.querySelectorAll('.bottomnav button')){
+      if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    }
+    window.scrollTo(0,0);
+  }
+  for(const b of document.querySelectorAll('.bottomnav button'))b.addEventListener('click',()=>showPage(b.dataset.page));
   const people = {
     kim: {name:'Kim',car:'Tesla',charger:'Tesla Wall Connector'},
     michael: {name:'Michael',car:'Kia',charger:'ABB (ældre model)'},
@@ -92,6 +108,20 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
     const paid=sessions.filter(x=>x.actual!==null).reduce((n,x)=>n+x.actual,0);
     const known=sessions.filter(x=>x.actual!==null).length;
     $('summary').textContent=sessions.length+' opladninger · '+format(total)+' kWh · '+known+' med faktisk pris ('+format(paid)+' kr.)';
+    $('homePerson').textContent=p.name+' · '+p.car+' · '+p.charger;
+    $('carPerson').textContent=p.name+' · '+p.car;
+    $('carDetail').textContent='Bilmodel: '+(data.setup.carModel||'Ikke oplyst')+' · Hjemmelader: '+p.charger+' ('+(data.setup.chargerModel||'model ukendt')+')';
+    $('homeKwh').textContent=format(total)+' kWh';
+    $('homeCost').textContent=known?format(paid)+' kr.':'Ukendt';
+    $('homeCount').textContent=sessions.length+' registrerede testopladninger.';
+    $('statPerson').textContent='Teststatistik for '+p.name;
+    $('statKwh').textContent=format(total);
+    $('statCount').textContent=String(sessions.length);
+    $('statCost').textContent=known+' opladninger med faktisk pris, i alt '+format(paid)+' kr. Ukendte priser er ikke medregnet.';
+    const months=new Map();
+    for(const row of sessions){const month=row.start.slice(0,7);months.set(month,(months.get(month)||0)+row.kwh)}
+    $('statMonths').replaceChildren();
+    for(const [month,kwh] of [...months].sort((a,b)=>b[0].localeCompare(a[0]))){const div=document.createElement('div');div.className='row';div.textContent=month+' · '+format(kwh)+' kWh';$('statMonths').append(div)}
     $('history').replaceChildren();
     if(!sessions.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Ingen testopladninger endnu.';$('history').append(empty);}
     for(const row of sessions.slice(0,40)){
@@ -138,7 +168,7 @@ small{color:#536d7c}#status,#feedback{min-height:1.4em}details{margin-top:12px}s
     if(!confirm('Slet kun testdata for '+people[current].name+' på denne enhed?'))return;
     localStorage.removeItem(storageKey(current));render();$('status').textContent='Testdata slettet for '+people[current].name+'.';
   });
-  render();
+  render();showPage('home');
 })();
 </script>
 </body>
