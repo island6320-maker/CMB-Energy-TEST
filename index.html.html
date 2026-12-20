@@ -1,0 +1,534 @@
+<!doctype html><html lang="da"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1929"><title>CMB Energy TEST 6.8</title><style>:root{color-scheme:light dark;--bg:#eaf2f9;--card:white;--fg:#12304a;--muted:#647b90;--line:#d3e2ee;--blue:#287df0}@media(prefers-color-scheme:dark){:root{--bg:#0c1929;--card:#172a40;--fg:#f5f9ff;--muted:#b6c9d8;--line:#34495d;--blue:#75b4ff}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui}main{max-width:570px;margin:auto;padding:20px 16px 95px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}.accent{border-color:#087e63}h1{margin:0}h2{font-size:19px;margin:0 0 12px}p,small{color:var(--muted);line-height:1.5}small{font-size:12px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--fg)}button.primary,button.selected{background:var(--blue);color:white;border-color:var(--blue)}.wide{width:100%;margin-top:10px}input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}label{display:block;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{font-size:24px;font-weight:700}.big{font-size:38px;font-weight:750}.entry{padding:10px 0;border-top:1px solid var(--line)}.tabs{display:flex;gap:5px}.tabs button{flex:1}.page{display:none}.page.on{display:block}.hidden{display:none}.bars{display:flex;align-items:end;gap:2px;height:100px;margin:16px 0}.bar{flex:1;background:var(--blue);min-height:4px}.bar.low{background:#087e63}nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 2px max(8px,env(safe-area-inset-bottom))}nav button{flex:1;max-width:100px;border:0;background:transparent;font-size:11px;padding:8px 1px}nav button.on{color:var(--blue);font-weight:800}.enyaq-home-layout{display:flex;align-items:center;gap:8px;min-width:0}.enyaq-home-data{flex:1;min-width:0}.enyaq-car{width:43%;max-width:220px;height:auto;object-fit:contain}.battery-track{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.battery-track>div{height:100%;width:0;background:#0a9e70;transition:width .3s}#homeChargeState{font-size:13px;font-weight:650;margin:8px 0}@media(max-width:380px){.enyaq-car{width:38%}.enyaq-home-layout .metric{font-size:20px}}#enyaqHomeCard .enyaq-car{background:transparent;mix-blend-mode:normal;filter:drop-shadow(0 2px 2px rgba(20,40,65,.10))}.average-box{margin:12px 0;padding:14px;border-radius:12px;border:1px solid #a8d0f0;background:rgba(40,125,240,.07)}.month-row{padding:10px 0;border-bottom:1px solid var(--line)}#yearReport .entry{display:flex;justify-content:space-between;gap:12px;font-size:13px}#yearReport .entry span:last-child{text-align:right}#enyaqHomeCard .enyaq-home-layout:has(img.personal-photo-large){flex-wrap:wrap;justify-content:center;gap:4px}
+#enyaqHomeCard .enyaq-home-layout:has(img.personal-photo-large) .enyaq-home-data{flex:0 0 100%;width:100%}
+#enyaqHomeCard img.enyaq-car.personal-photo-large{display:block;width:76%;max-width:330px;max-height:230px;margin:0 auto 8px;object-fit:contain}
+@media(max-width:380px){#enyaqHomeCard img.enyaq-car.personal-photo-large{width:82%;max-height:210px}}
+
+#wizard{position:fixed;inset:0;overflow:auto;z-index:100;background:var(--bg);padding:12px 12px 40px}
+#wizard .inner{max-width:570px;margin:auto}.step{display:none}.step.active{display:block}
+#wizard h1{margin:18px 0}.notice{padding:12px;border-radius:10px;background:rgba(40,125,240,.10);border:1px solid var(--line)}
+#app[hidden],#wizard[hidden]{display:none!important}.car-photo{display:block;width:80%;max-width:330px;max-height:230px;object-fit:contain;margin:10px auto}
+.placeholder{display:grid;place-items:center;min-height:170px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;padding:12px}
+label small{display:block}.wizard-actions{display:flex;gap:10px}.wizard-actions button{flex:1}.tag{font-size:12px;color:var(--muted)}
+
+#photoProgress{margin:12px 0;padding:14px;border-radius:12px;background:#16374d;border:1px solid #4b8498;color:#fff}
+#photoProgress[hidden]{display:none!important}
+#photoProgress .bar{height:9px;border-radius:12px;overflow:hidden;background:#37586b;margin:10px 0}
+#photoProgress .bar:before{content:"";display:block;height:100%;width:32%;border-radius:12px;background:#3ee0b8;animation:photoWait 1.7s ease-in-out infinite alternate}
+@keyframes photoWait{from{transform:translateX(0)}to{transform:translateX(210%)}}
+#photoProgress strong{display:block;font-size:16px}
+#otherChargerModelLabel[hidden],#otherCarModelLabel[hidden]{display:none!important}
+</style></head><body>
+<div id="wizard" hidden><div class="inner"><button id="wizardLegacy" type="button">Hent min tidligere opsætning og opladninger</button><h1>⚡ CMB Energy TEST 6.8</h1><p class="notice">Velkommen! Udfyld din egen bil, ladestander og elaftale. Du får samme menuer og udseende som CMB Energy. Dette er en lokal test uden automatisk bil- eller laderforbindelse.</p><p id="stepCount" aria-live="polite"></p>
+<section class="card step active"><h2>1. Min bil</h2><label>Navn<input id="wName" maxlength="60" placeholder="Dit fornavn" required></label><label>Nummerplade (valgfri)<input id="wPlate" maxlength="10" autocapitalize="characters" placeholder="Fx DZ54727" autocomplete="off"></label><p id="plateStatus" class="tag" role="status" aria-live="polite">Når automatisk nummerpladeopslag er tilsluttet, udfyldes mærke, model og årgang her. Indtil da kan du udfylde felterne nedenfor. Du bliver ikke sendt til en anden side.</p><label>Bilmærke<select id="wMake"><option value="">Vælg mærke</option><option>Škoda</option><option>Tesla</option><option>Kia</option><option>Mercedes-Benz</option><option>Volkswagen</option><option>Hyundai</option><option>BMW</option><option>Volvo</option><option>Audi</option><option>Polestar</option><option>Porsche</option><option>Ford</option><option>Renault</option><option>Peugeot</option><option>Citroën</option><option>Opel</option><option>Fiat</option><option>MINI</option><option>Nissan</option><option>MG</option><option>BYD</option><option>XPENG</option><option>NIO</option><option>Zeekr</option><option>Cupra</option><option>Seat</option><option>Dacia</option><option>Toyota</option><option>Lexus</option><option>Honda</option><option>Mazda</option><option>Subaru</option><option>Suzuki</option><option>Jaguar</option><option>Land Rover</option><option>Jaguar Land Rover</option><option>Genesis</option><option>Smart</option><option>Jeep</option><option>Alfa Romeo</option><option>Lotus</option><option>Lucid</option><option>Rivian</option><option>Cadillac</option><option>Chevrolet</option><option>GMC</option><option>DS</option><option>Lancia</option><option>VinFast</option><option>Leapmotor</option><option>Ser es</option><option>GWM ORA</option><option>Aiways</option><option>Fisker</option><option>HiPhi</option><option>Maxus</option><option>Voyah</option><option>Hongqi</option><option>Arcfox</option><option>Avatr</option><option>Andet</option></select></label><label>Model<select id="carModelSelect"><option value="">Vælg først mærke</option></select></label><input id="wModel" type="hidden"><label id="otherCarModelLabel" hidden>Anden / ældre / ukendt model<input id="wCarOther" maxlength="80" placeholder="Skriv bilmodellen"></label><label>Årgang<input id="wYear" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="Fx 2024"></label><label>Udstyrsvariant<input id="wTrim" maxlength="80" placeholder="Fx Sportline (valgfrit)"></label></section>
+<section class="card step"><h2>2. Min ladestander</h2><label>Producent<select id="wCharger"><option value="">Vælg producent</option><option>Zaptec</option><option>ABB</option><option>Tesla Wall Connector</option><option>Easee</option><option>Wallbox</option><option>go-e</option><option>Charge Amps</option><option>KEBA</option><option>Alfen</option><option>Autel</option><option>CTEK</option><option>DEFA</option><option>Garo</option><option>Heidelberg</option><option>Schneider Electric</option><option>Siemens</option><option>Webasto</option><option>ABL</option><option>Mennekes</option><option>EVBox</option><option>Juice Technology</option><option>Zappi</option><option>Ohme</option><option>Hypervolt</option><option>Pod Point</option><option>Andersen</option><option>EO Charging</option><option>Rolec</option><option>Andet</option></select></label><label>Model<select id="chargerModelSelect"><option value="">Vælg først producent</option></select></label><input id="wChargerModel" type="hidden"><label id="otherChargerModelLabel" hidden>Anden eller ældre model<input id="wChargerOther" maxlength="100" placeholder="Skriv kun her, hvis modellen ikke er på listen"></label><p id="chargerCapability" class="notice" aria-live="polite"></p><p class="tag">Der er mange modeller i listerne. Hvis din model mangler, vælg Anden / ældre / ukendt. Valget opretter ikke en automatisk forbindelse. Valget opretter ikke en automatisk forbindelse.</p></section>
+<section class="card step"><h2>3. Min elaftale</h2><p class="tag">Din adresse kan senere hjælpe med at finde det korrekte netselskab og tariffer. Den er ikke nødvendig for at vælge ladestander.</p><label>Postnummer<input id="wPostcode" inputmode="numeric" maxlength="4" placeholder="Fx 6200"></label><label>Elområde<select id="wArea"><option value="">Vælg område</option><option value="DK1">DK1 - Jylland og Fyn</option><option value="DK2">DK2 - Sjælland, Lolland-Falster og Bornholm</option></select></label><label>Elselskab<select id="wSupplier"></select></label><label>Elaftale<select id="wAgreement"></select></label><label>Netselskab<select id="wGrid"></select></label><p id="energyHelp" class="tag" aria-live="polite">Vælg dit netselskab ud fra din adresse eller elregning. Det bestemmes ikke af elselskabet.</p><p class="tag">Listerne er et udvalg, ikke et komplet eller automatisk opdateret register. Vælg Andet / ukendt, hvis din aftale ikke står her. Aftalerne beregner endnu ikke priser automatisk.</p><p class="tag">Du skal ikke gætte en kWh-pris. Appen skal senere beregne den automatisk ud fra spotpris, din elaftale, nettariffer, afgifter og moms. Vi bruger ikke en anden brugers elpriser.</p></section>
+<section class="card step"><h2>4. Mit bilbillede</h2><label>Vælg et billede fra Fotos<input id="wPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label><div id="photoProgress" role="status" aria-live="polite" hidden><strong id="photoStage">Forbereder billedet…</strong><div class="bar"></div><small>Appen arbejder. Første gang kan AI-modellen tage flere minutter. Luk ikke siden.</small></div><p id="photoMessage">Valgfrit. Appen forsøger at fjerne baggrunden automatisk, så kun bilen vises. Første gang downloades en AI-model og behandlingen kan tage flere minutter. Det tidligere billede bevares ved fejl.</p><div class="placeholder" id="photoPreview">Intet billede valgt</div><button id="removePhoto" type="button">Fjern bilbillede</button><small>AI-baggrundsfjernelse: IMG.LY (AGPL-3.0). Billedbehandling foregår lokalt på enheden, når modellen er indlæst.</small></section>
+<section class="card step"><h2>5. Forbindelser og godkendelse</h2><p>Nummerpladen kan identificere bilen, men giver ikke adgang til live-data. Automatiske forbindelser til Tesla, Kia, Mercedes, Škoda, ABB og andre kræver separate godkendte integrationer og bilejerens samtykke. De er endnu ikke etableret i TEST 6.8.</p><p>Du kan allerede registrere kWh og faktiske priser manuelt. Del aldrig bilens login, tokens eller adgangskoder her.</p><label><input id="wConfirm" type="checkbox" style="width:auto"> Jeg forstår, at data kun gemmes på denne enhed, og at der ikke er liveforbindelse endnu.</label></section>
+<p id="wizardError" role="status" aria-live="polite"></p><div class="wizard-actions"><button id="back" type="button">Tilbage</button><button id="next" class="primary" type="button">Næste</button></div></div></div>
+<div id="accountGate" class="card" style="position:fixed;inset:10px;z-index:200;overflow:auto;max-width:540px;margin:0 auto;background:#fff"><h2>🔐 Vælg din sikre konto</h2><p>Log ind, før du kan se dine oplysninger. Andre brugeres lokale data bliver ikke vist.</p><label>E-mail<input id="gateEmail" type="email" autocomplete="username"></label><label>Adgangskode<input id="gatePassword" type="password" autocomplete="current-password"></label><button id="gateLogin" type="button">Log ind</button><p id="gateStatus" role="status" aria-live="polite"></p></div><div id="app" hidden><main><h1>⚡ CMB Energy TEST</h1><small>Personlig test · Version 6.8 · Ingen liveforbindelser</small>
+<section class="page on" id="home"><div class="card"><h2>Samlet elpris lige nu</h2><div class="big">–</div><small>Ingen automatisk elpris endnu. Din elaftale er gemt, men prisberegningen er ikke forbundet.</small></div>
+<div class="card accent" id="enyaqHomeCard"><h2 id="homeCarTitle">Min elbil</h2><small id="homeCarSubtitle"></small><div class="grid"><div><small>Batteri</small><div class="metric">Afventer</div></div><div><small>Rækkevidde</small><div class="metric">Afventer</div></div></div><p>Automatisk bilforbindelse er endnu ikke tilsluttet i testappen. Dine bilvalg alene henter ikke batteriprocent.</p><div id="homePhoto" class="placeholder">Bilbillede kan vælges under Info</div></div>
+<div class="card"><h2>Dit ladeforbrug</h2><div class="grid"><div><small>kWh</small><div class="metric" id="homeKwh">0</div></div><div><small>Registreret pris</small><div class="metric" id="homeCost">–</div></div></div><p>Opladningshistorikken viser kun data registreret i denne testapp.</p></div><div class="card"><h2>Seneste opladning</h2><p id="homeLatest">Ingen opladninger endnu.</p><small>Automatisk hentning fra ladestanderen er endnu ikke etableret.</small></div></section>
+<section class="page" id="prices"><div class="card"><h2>Mine elpriser</h2><p id="priceInfo"></p><p>Præcis prisplanlægning kræver elspotpriser, netselskabets tidstariffer, afgifter og din elaftale. Ingen anden persons prisprofil anvendes.</p></div></section>
+<section class="page" id="sessions"><div class="card accent"><h2>Min ladestander</h2><p id="chargerInfo"></p><p id="chargerStatus">Status: Automatisk forbindelse er ikke etableret.</p><div class="notice"><strong>🔌 Ladestanderforbindelse</strong><p id="chargerConnectionState">Ikke forbundet</p><button type="button" id="checkCharger">Kontrollér forbindelsesstatus</button><button id="testZaptecEdge" type="button" class="primary wide">Test Zaptec-serverforbindelse</button><p id="zaptecEdgeResult" role="status" aria-live="polite">Ikke testet endnu.</p><p id="chargerCheckResult" aria-live="polite"></p></div><details><summary>Se andre ladestandermærker og forbindelsesstatus</summary><div id="chargerCatalog"></div></details></div><div class="card"><h2>Registrér opladning</h2><label>Start<input type="datetime-local" id="start"></label><label>Slut<input type="datetime-local" id="end"></label><label>kWh<input type="number" id="kwh" min="0.01" max="500" step="0.01"></label><label>Faktisk betalt pris i kr. (valgfri)<input type="number" id="cost" min="0" max="10000" step="0.01"></label><button class="primary wide" id="add">Gem opladning</button><p id="addStatus" aria-live="polite"></p></div><div class="card"><h2>Opladningshistorik</h2><div id="history"></div><button id="export" type="button">Eksportér CSV</button><details><summary>Importér opladninger fra en ladestander (CSV)</summary><p>Brug en CSV med kolonnerne Start;Slut;kWh;FaktiskPrisDKK. Eksport fra andre producenter kan kræve tilpasning. Importen vises først til godkendelse og fjerner ikke eksisterende data.</p><input id="csvImport" type="file" accept=".csv,.txt,text/csv"><p id="csvImportStatus" role="status" aria-live="polite"></p><button id="csvConfirm" type="button" hidden>Godkend import</button><button id="csvCancel" type="button" hidden>Annuller</button></details></div></section>
+<section class="page" id="stats"><div class="card"><h2>Statistik</h2><div id="statsInfo"></div></div></section>
+<section class="page" id="enyaq"><div class="card"><h2>Min bil</h2><p id="carInfo"></p><div class="notice"><strong>🚗 Bilforbindelse</strong><p id="carConnectionState">Ikke forbundet</p><button type="button" id="checkCar">Kontrollér forbindelsesstatus</button><p id="carCheckResult" aria-live="polite"></p></div><p>Bilens batteri, rækkevidde og ladestatus kræver en godkendt forbindelse til producenten. Ingen automatisk forbindelse er aktiv.</p></div></section>
+<section class="page" id="settings"><div class="card accent"><h2>🔐 Min sikre konto</h2>
+<p>Log ind med din egen Supabase-testkonto. Dit login gemmes ikke i appens lokale opsætning. Del aldrig adgangskoden med andre.</p>
+<div id="loginForm"><label>E-mail<input id="authEmail" type="email" autocomplete="username" placeholder="Din e-mailadresse"></label><label>Adgangskode<input id="authPassword" type="password" autocomplete="current-password" placeholder="Adgangskode"></label><button id="authLogin" type="button" class="primary">Log ind</button></div>
+<div id="loggedInPanel" hidden><div class="card"><h3>🔎 Min databasestatus</h3><p>Kontrollér, hvor mange opladninger der ligger i din egen Supabase-profil. Kontrollen ændrer ingen data.</p><button type="button" id="cloudCheck">Kontrollér min database</button><p id="cloudCheckStatus" role="status" aria-live="polite">Ikke kontrolleret endnu.</p></div><p id="authIdentity"></p><button id="legacyImport" type="button">Overfør mine gamle lokale testdata (kun oprindelig konto)</button><p id="legacyStatus" role="status"></p><button id="authSaveProfile" type="button">Gem min opsætning i databasen</button><button id="authLoadProfile" type="button">Hent min opsætning fra databasen</button><div class="card"><h3>Mine opladninger i Supabase</h3><p>Synkronisering er manuel, indtil vi har testet adgangsregler og dubletter med to forskellige testkonti. Du bestemmer selv, hvornår data overføres.</p><button id="cloudUpload" type="button">Gem mine lokale opladninger i databasen</button><button id="cloudDownload" type="button">Hent mine opladninger fra databasen</button><p id="cloudStatus" role="status" aria-live="polite"></p></div><button id="authLogout" type="button">Log ud</button><p class="tag">Kun bil, ladestander og elaftale gemmes ved dit valg. Lokale opladninger overføres kun, hvis du selv trykker på synkroniseringsknappen. Billeder overføres ikke.</p></div>
+<p id="authStatus" role="status" aria-live="polite"></p></div><div class="card"><h2>Info og opsætning</h2><div id="setupInfo"></div><button id="editSetup">Rediger min opsætning</button><button id="exportSetup">Eksportér opsætning</button><p>Du kan altid trykke Rediger min opsætning og gå gennem de fem trin igen. Dine eksisterende oplysninger udfyldes automatisk. Opsætningen og opladninger gemmes lokalt i denne browser. Supabase-login er nu tilgængeligt under Info. Administratoroverblik og deling med samtykke er endnu ikke implementeret. Bil og ladestander vælges uafhængigt og kræver hver sin godkendte forbindelse. Der indsamles ikke stelnummer.</p></div></section></main>
+<nav><button class="on" data-page="home">⌂<br>Forside</button><button data-page="prices">▥<br>Priser</button><button data-page="sessions">⚡<br>Opladning</button><button data-page="stats">▥<br>Statistik</button><button data-page="enyaq">🚗<br>Min bil</button><button data-page="settings">⚙<br>Info</button></nav></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),key='cmb_test4_personal_v1',sessionsKey='cmb_test4_sessions_v1';
+let activeLocalId=null;
+const scopedKey=(base,id)=>base+'__'+id;
+function switchLocalAccount(id){
+ activeLocalId=id;
+ try{setup=JSON.parse(localStorage.getItem(scopedKey(key,id))||'null')}catch{setup=null}
+ // A profile that was accidentally copied across accounts is never displayed.
+
+ if(setup && setup.accountOwnerId && setup.accountOwnerId!==id)setup=null;
+ try{sessions=JSON.parse(localStorage.getItem(scopedKey(sessionsKey,id))||'[]');if(!Array.isArray(sessions))sessions=[]}catch{sessions=[]}
+ $('app').hidden=!setup;
+ $('wizard').hidden=!!setup;
+ if(setup){render();fill()}else{step=0;showStep()}
+}
+function saveScoped(base,value){
+ if(!activeLocalId)throw Error('Log ind først.');
+ localStorage.setItem(scopedKey(base,activeLocalId),JSON.stringify(value));
+}
+async function restoreOwnCloudData(userId){
+  // Only the authenticated user's own row is requested; RLS is also enforced server-side.
+  if(!authUser||authUser.id!==userId||!authToken)return;
+  const status=$('gateStatus');
+  status.textContent='Henter din egen opsætning og opladninger fra Supabase…';
+  let profileLoaded=false,downloaded=0;
+  try{
+    const rows=await apiRequest('/rest/v1/cmb_profiles?select=*&user_id=eq.'+encodeURIComponent(userId));
+    if(authUser?.id!==userId)return;
+    if(Array.isArray(rows)&&rows.length){
+      const r=rows[0];
+      if(!setup){
+        setup={accountOwnerId:userId,name:r.display_name||'',make:r.vehicle_make||'',model:normalizeSkodaModel(r.vehicle_make,r.vehicle_model)||'',year:r.vehicle_year?String(r.vehicle_year):'',charger:r.charger_make||'',chargerModel:r.charger_model||'',postcode:r.postcode||'',supplier:r.supplier||'',grid:r.grid_company||'',agreement:r.agreement||'',photo:null};
+        saveScoped(key,setup);profileLoaded=true;
+      }
+    }
+  }catch(e){status.textContent='Kunne ikke hente opsætningen: '+e.message+'. Dine lokale data er ikke ændret.'}
+  try{
+    const rows=await cloudSessions();
+    if(authUser?.id!==userId)return;
+    if(rows.length>=1000)throw Error('For mange opladninger til automatisk hentning.');
+    const existing=new Set(sessions.filter(localSessionValid).map(sessionSignature));
+    const asLocal=iso=>{const d=new Date(iso),pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+    const additions=[];
+    for(const r of rows){
+      const item={start:asLocal(r.started_at),end:asLocal(r.ended_at),kwh:Number(r.energy_kwh),cost:r.cost_dkk===null?null:Number(r.cost_dkk)};
+      if(!localSessionValid(item))continue;
+      const signature=sessionSignature(item);if(existing.has(signature))continue;
+      existing.add(signature);additions.push(item);
+    }
+    if(additions.length){const merged=sessions.concat(additions);saveScoped(sessionsKey,merged);sessions=merged;downloaded=additions.length}
+  }catch(e){status.textContent='Opladninger kunne ikke hentes: '+e.message+'. Lokale data er bevaret.'}
+  if(authUser?.id!==userId)return;
+  if(setup){setup.accountOwnerId=userId;saveScoped(key,setup);$('wizard').hidden=true;$('app').hidden=false;render();fill()}
+  else{$('wizard').hidden=false;$('app').hidden=true;step=0;showStep()}
+  status.textContent=(setup?'Din egen opsætning er klar.':'Ingen gemt opsætning fundet for denne konto. Gennemfør guiden.')+(profileLoaded?' Hentet fra Supabase.':'')+(downloaded?' '+downloaded+' opladninger tilføjet.':'');
+}
+function lockLocal(){activeLocalId=null;setup=null;sessions=[];$('app').hidden=true;$('wizard').hidden=true;$('accountGate').hidden=false;}
+const SUPABASE_URL='https://iwxypfnzygofhyiuzoir.supabase.co';
+const SUPABASE_KEY='sb_publishable_pcnlSfTmCevW9Iu4_B5oqQ_Bv-dcYlQ';
+let authToken=null,authUser=null;
+function authMessage(text){$('authStatus').textContent=text}
+function authUi(){const active=!!authToken&&!!authUser;$('loginForm').hidden=active;$('loggedInPanel').hidden=!active;$('authIdentity').textContent=active?'Logget ind: '+authUser.email:''}
+async function apiRequest(path,method='GET',payload=null){
+ if(!authToken)throw Error('Log ind først.');
+ const res=await fetch(SUPABASE_URL+path,{method,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+authToken,'Content-Type':'application/json',...(method==='POST'?{'Prefer':'resolution=merge-duplicates,return=representation'}:{})},body:payload?JSON.stringify(payload):undefined,cache:'no-store'});
+ let data=null;try{data=await res.json()}catch{}
+ if(res.status===401){authToken=null;authUser=null;lockLocal();authUi();throw Error('Din session er udløbet. Log ind igen.');}
+ if(!res.ok)throw Error(data?.message||data?.error_description||'Supabase svarede med '+res.status);
+ return data;
+}
+$('gateLogin').onclick=()=>{$('authEmail').value=$('gateEmail').value;$('authPassword').value=$('gatePassword').value;$('authLogin').click();$('gateStatus').textContent='Kontrollerer login…';$('gatePassword').value=''};
+$('authLogin').addEventListener('click',async()=>{
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||!password){authMessage('Indtast e-mail og adgangskode.');return}
+ $('authLogin').disabled=true;authMessage('Logger ind…');
+ try{
+  const res=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password}),cache:'no-store'});
+  const data=await res.json();if(!res.ok||!data.access_token||!data.user?.id)throw Error(data.msg||data.error_description||'Login blev afvist.');
+  authToken=data.access_token;authUser={id:data.user.id,email:data.user.email};switchLocalAccount(authUser.id);$('authPassword').value='';$('accountGate').hidden=true;authUi();authMessage('Login lykkedes. Henter dine gemte oplysninger…');await restoreOwnCloudData(authUser.id);authMessage('Logget ind. Dine egne oplysninger er indlæst, hvis de findes.');
+ }catch(e){authMessage('Kunne ikke logge ind: '+e.message);$('gateStatus').textContent='Login mislykkedes: '+e.message}finally{$('authLogin').disabled=false}
+});
+function cloudMessage(text){$('cloudStatus').textContent=text}
+function localTimestampToIso(value){const date=new Date(value);if(!Number.isFinite(date.getTime()))throw Error('Ugyldigt tidspunkt i opladning.');return date.toISOString()}
+function localSessionValid(x){
+ const a=Date.parse(x.start),b=Date.parse(x.end);
+ return Number.isFinite(a)&&Number.isFinite(b)&&b>a&&b-a<=36*3600000&&Number.isFinite(Number(x.kwh))&&Number(x.kwh)>0&&Number(x.kwh)<=500&&(x.cost===null||x.cost===undefined||Number.isFinite(Number(x.cost))&&Number(x.cost)>=0&&Number(x.cost)<=10000);
+}
+function sessionSignature(x){return new Date(x.start).getTime()+'|'+new Date(x.end).getTime()+'|'+Number(x.kwh).toFixed(3)}
+async function cloudSessions(){
+ const rows=await apiRequest('/rest/v1/cmb_sessions?select=id,started_at,ended_at,energy_kwh,cost_dkk,source&user_id=eq.'+encodeURIComponent(authUser.id)+'&order=started_at.desc&limit=1000');
+ if(!Array.isArray(rows))throw Error('Ugyldigt svar fra databasen.');
+ return rows;
+}
+let checkingCloud=false;
+async function checkCloudStatus(){
+ if(!authUser||!authToken){$('cloudCheckStatus').textContent='Log ind først.';return}
+ if(checkingCloud)return;
+ checkingCloud=true;$('cloudCheck').disabled=true;
+ $('cloudCheckStatus').textContent='Kontrollerer dine egne data i Supabase…';
+ try{
+  const rows=await cloudSessions();
+  if(rows.length===1000)throw Error('Der er mindst 1000 opladninger. Statusvisningen kan ikke tælle flere endnu.');
+  const validLocal=sessions.filter(localSessionValid);
+  const localSignatures=new Set(validLocal.map(sessionSignature));
+  const cloudSignatures=new Set(rows.map(x=>sessionSignature({start:x.started_at,end:x.ended_at,kwh:x.energy_kwh})));
+  let inBoth=0;for(const signature of localSignatures)if(cloudSignatures.has(signature))inBoth++;
+  $('cloudCheckStatus').textContent='I din database: '+rows.length+' opladninger. På denne enhed: '+validLocal.length+'. Genkendt begge steder: '+inBoth+'. Kontrollen ændrede ingen data.';
+ }catch(error){$('cloudCheckStatus').textContent='Kunne ikke kontrollere databasen: '+error.message}
+ finally{checkingCloud=false;$('cloudCheck').disabled=false}
+}
+$('cloudCheck').addEventListener('click',checkCloudStatus);
+$('cloudUpload').addEventListener('click',async()=>{
+ if(!authUser){cloudMessage('Log ind først.');return}
+ $('cloudUpload').disabled=true;cloudMessage('Sammenligner lokale opladninger med databasen…');
+ try{
+  if(sessions.length>1000)throw Error('Mere end 1000 lokale opladninger. Eksportér en sikkerhedskopi først.');
+  const existing=await cloudSessions();
+  if(existing.length===1000)throw Error('Databasen indeholder mindst 1000 opladninger. Sikker synkronisering kræver sideinddeling.');
+  const seen=new Set(existing.map(x=>sessionSignature({start:x.started_at,end:x.ended_at,kwh:x.energy_kwh})));
+  const pending=[];let invalid=0,duplicate=0;
+  for(const row of sessions){
+   if(!localSessionValid(row)){invalid++;continue}
+   const signature=sessionSignature(row);if(seen.has(signature)){duplicate++;continue}
+   seen.add(signature);
+   pending.push({user_id:authUser.id,started_at:localTimestampToIso(row.start),ended_at:localTimestampToIso(row.end),energy_kwh:Number(row.kwh),cost_dkk:row.cost===null||row.cost===undefined?null:Number(row.cost),cost_source:row.cost===null||row.cost===undefined?'unknown':'receipt',source:'manual'});
+  }
+  if(!pending.length){cloudMessage('Ingen nye opladninger. '+duplicate+' findes allerede, '+invalid+' ugyldige.');return}
+  if(!confirm('Gem '+pending.length+' nye opladninger i din egen Supabase-profil? Dine lokale data ændres ikke.')){cloudMessage('Synkronisering annulleret.');return}
+  // Sequential inserts avoid unbounded requests and make partial success explicit.
+  let saved=0;for(const row of pending){try{await apiRequest('/rest/v1/cmb_sessions','POST',[row]);saved++}catch(e){throw Error(saved+' gemt før fejl: '+e.message)}}
+  cloudMessage(saved+' nye opladninger gemt i din egen databaseprofil. '+duplicate+' dubletter sprunget over, '+invalid+' ugyldige.');
+ }catch(e){cloudMessage('Synkronisering stoppet: '+e.message)}finally{$('cloudUpload').disabled=false}
+});
+$('cloudDownload').addEventListener('click',async()=>{
+ if(!authUser){cloudMessage('Log ind først.');return}
+ $('cloudDownload').disabled=true;cloudMessage('Henter dine opladninger…');
+ try{
+  const rows=await cloudSessions();if(rows.length===1000)throw Error('Mindst 1000 opladninger i databasen. Hentning kræver sideinddeling.');
+  const seen=new Set(sessions.filter(localSessionValid).map(sessionSignature));
+  const fresh=[];
+  for(const row of rows){const x={start:new Date(row.started_at).toISOString().slice(0,16),end:new Date(row.ended_at).toISOString().slice(0,16),kwh:Number(row.energy_kwh),cost:row.cost_dkk===null?null:Number(row.cost_dkk)};
+   // Convert UTC timestamps into the local datetime representation used by the app.
+   const asLocal=iso=>{const d=new Date(iso),pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+   x.start=asLocal(row.started_at);x.end=asLocal(row.ended_at);
+   if(!localSessionValid(x))continue;
+   const sig=sessionSignature(x);if(seen.has(sig))continue;seen.add(sig);fresh.push(x);
+  }
+  if(!fresh.length){cloudMessage('Ingen nye opladninger. Dine lokale data er uændrede.');return}
+  if(!confirm('Tilføj '+fresh.length+' opladninger fra din egen databaseprofil? Lokale data bevares.')){cloudMessage('Hentning annulleret.');return}
+  const merged=sessions.concat(fresh);saveScoped(sessionsKey,merged);sessions=merged;render();cloudMessage(fresh.length+' opladninger hentet og tilføjet uden at slette de eksisterende.');
+ }catch(e){cloudMessage('Kunne ikke hente opladninger: '+e.message)}finally{$('cloudDownload').disabled=false}
+});
+$('wizardLegacy').onclick=()=>$('legacyImport').click();
+$('legacyImport').onclick=()=>{
+ if(!authUser||authUser.email?.toLowerCase()!=='cmbrodersen@outlook.dk'){$('legacyStatus').textContent='Kun den oprindelige testkonto kan hente de gamle fælles data.';return}
+ if(!confirm('Kopiér den tidligere lokale opsætning og opladningshistorik til din egen konto? Ingen gamle data slettes.'))return;
+ try{
+  const oldSetup=JSON.parse(localStorage.getItem(key)||'null');const oldSessions=JSON.parse(localStorage.getItem(sessionsKey)||'[]');
+  if(!oldSetup||!Array.isArray(oldSessions))throw Error('Ingen gyldige gamle data fundet.');
+  if(!setup){setup={...oldSetup,accountOwnerId:activeLocalId};saveScoped(key,setup)}
+  const known=new Set(sessions.map(sessionSignature));let added=0;
+  for(const row of oldSessions){if(!localSessionValid(row))continue;const signature=sessionSignature(row);if(known.has(signature))continue;known.add(signature);sessions.push(row);added++}
+  saveScoped(sessionsKey,sessions);render();$('app').hidden=false;$('wizard').hidden=true;
+  $('legacyStatus').textContent='Tidligere data kopieret. '+added+' opladninger tilføjet til din konto.';
+ }catch(e){$('legacyStatus').textContent='Kunne ikke overføre: '+e.message}
+};
+$('authLogout').addEventListener('click',()=>{authToken=null;authUser=null;$('authPassword').value='';lockLocal();authUi();authMessage('Du er logget ud på denne enhed.')});
+$('authSaveProfile').addEventListener('click',async()=>{
+ if(!setup){authMessage('Udfyld opsætningsguiden først.');return}
+ $('authSaveProfile').disabled=true;authMessage('Gemmer din opsætning…');
+ try{
+  const row={user_id:authUser.id,display_name:setup.name||'Testbruger',vehicle_make:setup.make||null,vehicle_model:normalizeSkodaModel(setup.make,setup.model)||null,vehicle_year:setup.year?Number(setup.year):null,charger_make:setup.charger||null,charger_model:setup.chargerModel||null,postcode:setup.postcode||null,supplier:setup.supplier||null,grid_company:setup.grid||null,agreement:setup.agreement||null};
+  await apiRequest('/rest/v1/cmb_profiles?on_conflict=user_id','POST',[row]);
+  authMessage('Din opsætning er gemt i din egen Supabase-profil.');
+ }catch(e){authMessage('Kunne ikke gemme: '+e.message)}finally{$('authSaveProfile').disabled=false}
+});
+$('authLoadProfile').addEventListener('click',async()=>{
+ if(!confirm('Hent din profil fra Supabase? Den erstatter kun dine lokale opsætningsfelter. Dit bilbillede og opladningshistorik bevares.'))return;
+ $('authLoadProfile').disabled=true;authMessage('Henter din profil…');
+ try{
+  const rows=await apiRequest('/rest/v1/cmb_profiles?select=*&user_id=eq.'+encodeURIComponent(authUser.id));
+  if(!Array.isArray(rows)||!rows.length)throw Error('Der er endnu ingen profil gemt.');
+  const r=rows[0];const updated={...(setup||{}),accountOwnerId:activeLocalId,name:r.display_name||'',make:r.vehicle_make||'',model:normalizeSkodaModel(r.vehicle_make,r.vehicle_model)||'',year:r.vehicle_year?String(r.vehicle_year):'',charger:r.charger_make||'',chargerModel:r.charger_model||'',postcode:r.postcode||'',supplier:r.supplier||'',grid:r.grid_company||'',agreement:r.agreement||''};
+  saveScoped(key,updated);setup=updated;render();authMessage('Din profil er hentet. Dit billede og dine lokale opladninger er bevaret.');
+ }catch(e){authMessage('Kunne ikke hente: '+e.message)}finally{$('authLoadProfile').disabled=false}
+});
+authUi();
+
+let step=0,setup=null,sessions=[];
+try{setup=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+try{sessions=JSON.parse(localStorage.getItem(sessionsKey)||'[]');if(!Array.isArray(sessions))sessions=[]}catch{sessions=[]}
+const carCatalog={"Škoda":["Enyaq iV 50","Enyaq iV 60","Enyaq iV 80","Enyaq iV 80x","Enyaq 85","Enyaq 85x","Enyaq Coupé","Elroq 50","Elroq 60","Elroq 85","Elroq 85x","Epiq"],"Tesla":["Model 3","Model 3 Performance","Model Y","Model Y Performance","Model S","Model X","Cybertruck"],"Kia":["e-Niro","Niro EV","e-Soul","EV3","EV4","EV5","EV6","EV6 GT","EV9","EV2"],"Mercedes-Benz":["EQA","EQB","EQC","EQE","EQE SUV","EQS","EQS SUV","EQV","eVito","eSprinter","CLA Electric","GLC Electric"],"Volkswagen":["e-up!","e-Golf","ID.3","ID.4","ID.5","ID.7","ID.7 Tourer","ID. Buzz","ID. Buzz Cargo"],"Hyundai":["Kona Electric","Ioniq Electric","IONIQ 5","IONIQ 5 N","IONIQ 6","IONIQ 9","Inster"],"BMW":["i3","i4","i5","i5 Touring","i7","iX","iX1","iX2","iX3","iX M60"],"Volvo":["C40 Recharge","XC40 Recharge","EX30","EX40","EC40","EX90","ES90","EM90"],"Audi":["e-tron","e-tron Sportback","Q4 e-tron","Q4 Sportback e-tron","Q6 e-tron","A6 e-tron","e-tron GT","Q8 e-tron"],"Polestar":["Polestar 1","Polestar 2","Polestar 3","Polestar 4","Polestar 5"],"Porsche":["Taycan","Taycan Cross Turismo","Macan Electric","Cayenne Electric"],"Ford":["Mustang Mach-E","Explorer Electric","Capri Electric","E-Transit","E-Transit Custom","Puma Gen-E"],"Renault":["Zoe","Twingo E-Tech","Megane E-Tech","Scenic E-Tech","Renault 5 E-Tech","Renault 4 E-Tech","Kangoo E-Tech"],"Peugeot":["e-208","e-2008","e-308","e-3008","e-5008","e-Rifter","e-Traveller"],"Citroën":["ë-C3","ë-C3 Aircross","ë-C4","ë-C4 X","ë-Berlingo","ë-Spacetourer","Ami"],"Opel":["Corsa Electric","Mokka Electric","Astra Electric","Grandland Electric","Frontera Electric","Combo Electric","Zafira Electric"],"Fiat":["500e","600e","Grande Panda Electric","E-Doblò","E-Scudo"],"MINI":["Cooper SE","Cooper E","Aceman E","Aceman SE","Countryman E","Countryman SE"],"Nissan":["Leaf","Ariya","Townstar EV","Micra Electric"],"MG":["MG4","MG5","ZS EV","Marvel R","Cyberster","MG S5 EV"],"BYD":["Dolphin","Atto 2","Atto 3","Seal","Seal U","Sealion 7","Tang","Han"],"XPENG":["P7","G6","G9","P5"],"NIO":["ET5","ET5 Touring","ET7","EL6","EL7","EL8"],"Zeekr":["001","X","7X"],"Cupra":["Born","Tavascan","Raval"],"Seat":["Mii Electric"],"Dacia":["Spring"],"Toyota":["bZ4X","Urban Cruiser Electric","Proace Electric","Proace City Electric"],"Lexus":["UX 300e","RZ 300e","RZ 450e"],"Honda":["Honda e","e:Ny1"],"Mazda":["MX-30","6e"],"Subaru":["Solterra","Uncharted"],"Suzuki":["e Vitara"],"Jaguar":["I-PACE"],"Land Rover":["Range Rover Electric"],"Jaguar Land Rover":["I-PACE"],"Genesis":["GV60","Electrified GV70","Electrified G80"],"Smart":["fortwo EQ","forfour EQ","#1","#3","#5"],"Jeep":["Avenger Electric","Wagoneer S","Recon"],"Alfa Romeo":["Junior Elettrica"],"Lotus":["Eletre","Emeya"],"Lucid":["Air","Gravity"],"Rivian":["R1T","R1S","R2"],"Cadillac":["Lyriq","Optiq","Vistiq"],"Chevrolet":["Bolt EV","Bolt EUV","Equinox EV","Blazer EV","Silverado EV"],"GMC":["Hummer EV"],"DS":["DS 3 E-Tense","N°8"],"Lancia":["Ypsilon Electric"],"VinFast":["VF 6","VF 7","VF 8","VF 9"],"Leapmotor":["T03","C10","B10"],"Ser es":["Seres 3","Seres 5"],"GWM ORA":["ORA 03","ORA 07"],"Aiways":["U5","U6"],"Fisker":["Ocean"],"HiPhi":["X","Z"],"Maxus":["Euniq 5","Euniq 6","MIFA 9","eDeliver 3","eDeliver 7","eDeliver 9","T90 EV"],"Voyah":["Free","Dream"],"Hongqi":["E-HS9","EH7"],"Arcfox":["Alpha T","Alpha S"],"Avatr":["11","12"],"Andet":[]};
+const chargerCatalog={
+'Zaptec':{models:['Go','Go 2','Pro'],method:'Producent-API',state:'API skal godkendes og forbindes til hver bruger'},
+'ABB':{models:['Terra AC W7','Terra AC W11','Terra AC W22','Terra AC (ældre/ukendt)'],method:'OCPP på udvalgte modeller',state:'Kræver konkret model og adgang til backend'},
+'Tesla Wall Connector':{models:['Gen 2','Gen 3','Universal Wall Connector'],method:'Modelafhængig lokal adgang/Tesla-tjenester',state:'Direkte forbindelse ikke etableret'},
+'Easee':{models:['One','Charge Up','Charge Max','Charge Core','Charge Pro'],method:'Partner-API / OCPP',state:'Partneradgang kræves ved flere brugere'},
+'Wallbox':{models:['Pulsar Plus','Pulsar Max','Pulsar Pro'],method:'Partner-API / OCPP på udvalgte modeller',state:'Adgang skal godkendes'},
+'go-e':{models:['HOME+','HOMEfix','Gemini','Gemini 2.0','Gemini flex','PRO','CORE'],method:'Lokalt API / cloud / OCPP afhængigt af model',state:'Forbindelse skal implementeres'},
+'Charge Amps':{models:['Halo','Aura','Dawn','Luna'],method:'OCPP på udvalgte modeller',state:'Backendadgang skal afklares'},
+'KEBA':{models:['KeContact P30','KeContact P40','P40 Pro'],method:'OCPP / Modbus på udvalgte modeller',state:'Opsætning skal afklares'},
+'Alfen':{models:['Eve Single S-line','Eve Single Pro-line'],method:'OCPP på udvalgte modeller',state:'Backendadgang skal afklares'},
+'Andet':{models:[],method:'CSV/manuel registrering',state:'Ukendt model: integration ikke undersøgt'}
+};
+// Danish A-to-Å sorting. Placeholders remain first and "Andet" choices last.
+const danishCollator=new Intl.Collator('da-DK',{sensitivity:'base',numeric:true});
+const isOtherChoice=value=>/^(andet|anden|andre|ukendt)/i.test(String(value).trim());
+function alphabetical(items){return [...items].sort((a,b)=>{
+ const aOther=isOtherChoice(a),bOther=isOtherChoice(b);
+ if(aOther!==bOther)return aOther?1:-1;
+ return danishCollator.compare(a,b);
+})}
+function sortExistingSelect(select){
+ const options=[...select.options];const first=options.filter(o=>!o.value);
+ const choices=options.filter(o=>o.value).sort((a,b)=>{
+  const ao=isOtherChoice(a.textContent),bo=isOtherChoice(b.textContent);
+  return ao!==bo?(ao?1:-1):danishCollator.compare(a.textContent,b.textContent);
+ });
+ const selected=select.value;select.replaceChildren(...first,...choices);select.value=selected;
+}
+// Sort the static manufacturer lists without changing their stored values.
+sortExistingSelect($('wMake'));
+sortExistingSelect($('wCharger'));
+function updateCarModels(saved=''){
+ const select=$('carModelSelect'),models=carCatalog[$('wMake').value]||[];
+ select.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='Vælg model';select.append(empty);
+ for(const model of alphabetical(models)){const option=document.createElement('option');option.value=model;option.textContent=model;select.append(option)}
+ const other=document.createElement('option');other.value='__other';other.textContent='Anden / ældre / ukendt model';select.append(other);
+ const value=normalizeSkodaModel($('wMake').value,saved||$('wModel').value);
+ select.value=value?(models.includes(value)?value:'__other'):'';
+ $('otherCarModelLabel').hidden=select.value!=='__other';
+ $('wCarOther').value=select.value==='__other'?value:'';
+}
+$('wMake').addEventListener('change',()=>{$('wModel').value='';updateCarModels()});
+$('carModelSelect').addEventListener('change',()=>{
+ const value=$('carModelSelect').value;$('otherCarModelLabel').hidden=value!=='__other';
+ $('wCarOther').value='';$('wModel').value=value==='__other'?'':value;
+});
+$('wCarOther').addEventListener('input',()=>{if($('carModelSelect').value==='__other')$('wModel').value=$('wCarOther').value});
+updateCarModels();
+const expandedChargerModels={"Zaptec":["Go","Go 2","Pro","Home"],"ABB":["Terra AC W7","Terra AC W11","Terra AC W22","Terra AC Wallbox","Terra DC","Terra 54","Terra 184"],"Tesla Wall Connector":["Gen 1","Gen 2","Gen 3","Universal Wall Connector"],"Easee":["Home","One","Charge Lite","Charge Up","Charge Max","Charge Core","Charge Pro"],"Wallbox":["Pulsar","Pulsar Plus","Pulsar Max","Pulsar Pro","Commander 2","Copper SB","Quasar","Quasar 2"],"go-e":["HOME+","HOMEfix","Gemini","Gemini 2.0","Gemini flex","Gemini flex 2.0","PRO","CORE"],"Charge Amps":["Halo","Aura","Aura 2","Dawn","Luna"],"KEBA":["KeContact P20","KeContact P30 c-series","KeContact P30 x-series","KeContact P40","KeContact P40 Pro"],"Alfen":["Eve Single S-line","Eve Single Pro-line","Eve Double Pro-line","Eve Double PG-line"],"Autel":["MaxiCharger AC Wallbox","MaxiCharger AC Compact","MaxiCharger DC"],"CTEK":["Chargestorm Connected","NJORD GO"],"DEFA":["Power","Solid"],"Garo":["GLB","GLB+","Entity Pro","LS4"],"Heidelberg":["Energy Control","Home Eco","Amperfied Connect"],"Schneider Electric":["EVlink Home","EVlink Pro AC","EVlink Wallbox"],"Siemens":["VersiCharge","Sicharge D"],"Webasto":["Pure","Next","Unite","Live"],"ABL":["eMH1","eMH2","eMH3","eM4"],"Mennekes":["AMTRON Compact","AMTRON Professional","AMTRON 4You","AMTRON Xtra"],"EVBox":["Elvi","Livo","BusinessLine","Troniq"],"Juice Technology":["JUICE BOOSTER 2","JUICE BOOSTER 3 air","JUICE CHARGER me"],"Zappi":["zappi v1","zappi v2","zappi v2.1"],"Ohme":["Home Pro","ePod"],"Hypervolt":["Home 2.0","Home 3 Pro"],"Pod Point":["Solo 3","Solo 3S"],"Andersen":["A2","A3"],"EO Charging":["Mini Pro 2","Genius 2"],"Rolec":["WallPod","QUBEV Smart"],"Andet":[]};
+for(const [brand,models] of Object.entries(expandedChargerModels)){if(chargerCatalog[brand])chargerCatalog[brand].models=[...new Set([...chargerCatalog[brand].models,...models])];else chargerCatalog[brand]={models,method:"Kræver modelafhængig API/OCPP-afklaring",state:"Ingen automatisk forbindelse etableret"}}
+function updateChargerSuggestions(){
+ const brand=$('wCharger').value,info=chargerCatalog[brand];
+ const options=info?.models||[];
+ const select=$('chargerModelSelect'),current=$('wChargerModel').value;
+ select.replaceChildren();
+ const empty=document.createElement('option');empty.value='';empty.textContent='Vælg model';select.append(empty);
+ for(const model of alphabetical(options)){const option=document.createElement('option');option.value=model;option.textContent=model;select.append(option)}
+ const other=document.createElement('option');other.value='__other';other.textContent='Anden / ældre / ukendt model';select.append(other);
+ if(current){select.value=options.includes(current)?current:'__other'}
+ $('otherChargerModelLabel').hidden=select.value!=='__other';
+ $('wChargerOther').value=select.value==='__other'?current:'';
+ $('chargerCapability').textContent=info?'Mulig teknologi: '+info.method+'. '+info.state+'. Ingen automatisk forbindelse er aktiv i TEST 6.8.':'Vælg en producent for at se mulighederne.';
+}
+$('wCharger').addEventListener('change',()=>{$('wChargerModel').value='';updateChargerSuggestions()});
+$('chargerModelSelect').addEventListener('change',()=>{
+ const value=$('chargerModelSelect').value;
+ $('otherChargerModelLabel').hidden=value!=='__other';
+ $('wChargerModel').value=value==='__other'?'':value;
+ $('wChargerOther').value='';
+});
+$('wChargerOther').addEventListener('input',()=>{if($('chargerModelSelect').value==='__other')$('wChargerModel').value=$('wChargerOther').value});
+function showChargerCatalog(){
+ $('chargerCatalog').replaceChildren();
+ for(const brand of alphabetical(Object.keys(chargerCatalog))){const info=chargerCatalog[brand];
+ const p=document.createElement('p');p.textContent=brand+' · '+alphabetical(info.models).join(', ')+' · '+info.method+' · Ikke forbundet';$('chargerCatalog').append(p);
+ }
+}
+showChargerCatalog();updateChargerSuggestions();
+// Curated choices only: a full, verified product catalogue needs periodic Elpris.dk updates.
+const electricityProducts={
+'Norlys':['FlexEl','MånedsEl','Fastprisaftale (1 år)','Anden / ældre aftale'],
+'Andel Energi':['Variabel pris (tjek aftalen)','Fast pris (tjek aftalen)','Anden / ældre aftale'],
+'OK':['Variabel pris (tjek aftalen)','Fast pris (tjek aftalen)','Anden / ældre aftale'],
+'NRGi':['Variabel pris (tjek aftalen)','Anden / ældre aftale'],
+'EWII':['Variabel pris (tjek aftalen)','Anden / ældre aftale'],
+'Vindstød':['Variabel pris (tjek aftalen)','Anden / ældre aftale'],
+'Gasel':['Variabel pris (tjek aftalen)','Anden / ældre aftale'],
+'Velkommen':['Variabel pris (tjek aftalen)','Anden / ældre aftale'],
+'Jysk Energi':['Variabel pris (tjek aftalen)','Anden / ældre aftale'],
+'Nordisk Energi':['Variabel pris (tjek aftalen)','Anden / ældre aftale'],
+'Andre / ukendt':['Aftale ukendt','Anden aftale']
+};
+const gridNames=['N1','Radius Elnet','Cerius','TREFOR El-net','TREFOR Elnet Øst','Vores Elnet','Dinel','KONSTANT Net','RAH Net','NOE Net','Netselskabet Elværk','Andet / ukendt'];
+function setOptions(el,options,placeholder,selected){
+ el.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent=placeholder;el.append(empty);
+ for(const name of alphabetical(options)){const option=document.createElement('option');option.value=name;option.textContent=name;el.append(option)}
+ if(selected&&!options.includes(selected)){const old=document.createElement('option');old.value=selected;old.textContent=selected+' (tidligere valgt)';el.append(old)}
+ el.value=selected||'';
+}
+function updateAgreement(saved=''){
+ const provider=$('wSupplier').value;
+ setOptions($('wAgreement'),electricityProducts[provider]||['Aftale ukendt','Anden aftale'],'Vælg din elaftale',saved);
+}
+setOptions($('wSupplier'),Object.keys(electricityProducts),'Vælg elselskab','');
+setOptions($('wGrid'),gridNames,'Vælg netselskab','');updateAgreement();
+$('wSupplier').addEventListener('change',()=>updateAgreement());
+// Vehicle and charger are independent integrations. Selection is not authorization.
+const vehicleIntegrations={
+'Škoda':'Producentadgang til MyŠkoda kræver en godkendt individuel forbindelse.',
+'Tesla':'Tesla Fleet API kræver ejerens godkendelse og en sikker backend.',
+'Kia':'Kia Connect: tredjepartsadgang skal afklares for den konkrete region.',
+'Mercedes-Benz':'Mercedes-Benz: officiel dataadgang og samtykke skal etableres.',
+'Volkswagen':'Volkswagen: officiel dataadgang og samtykke skal etableres.',
+'Hyundai':'Hyundai: officiel dataadgang og samtykke skal etableres.',
+'BMW':'BMW: officiel dataadgang og samtykke skal etableres.',
+'Volvo':'Volvo: officiel dataadgang og samtykke skal etableres.'
+};
+function checkIndependentConnection(kind){
+ const isCar=kind==='car';
+ const target=isCar?$('carCheckResult'):$('chargerCheckResult');
+ const name=isCar?setup?.make:setup?.charger;
+ const detail=isCar?(vehicleIntegrations[name]||'Ingen dokumenteret integration i TEST 6.8.'):(chargerCatalog[name]?.state||'Ingen dokumenteret integration i TEST 6.8.');
+ target.textContent=(name||'Ingen producent valgt')+': Ikke forbundet. '+detail+' Appen har ikke modtaget live-data. Der er ikke sendt adgangskoder eller tokens.';
+}
+$('checkCar').addEventListener('click',()=>checkIndependentConnection('car'));
+$('checkCharger').addEventListener('click',()=>checkIndependentConnection('charger'));
+$('testZaptecEdge').addEventListener('click',async()=>{
+ const button=$('testZaptecEdge'),output=$('zaptecEdgeResult');
+ if(!authToken||!authUser){output.textContent='Log ind på din Supabase-konto først.';return}
+ if(!setup||setup.charger?.toLowerCase()!=='zaptec'){output.textContent='Vælg Zaptec som producent i din egen opsætning først.';return}
+ button.disabled=true;output.textContent='Kontakter zaptec-sync med dit eksisterende login…';
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),65000);
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/zaptec-sync',{
+   method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+authToken,'Content-Type':'application/json'},
+   body:'{}',cache:'no-store',signal:ctrl.signal
+  });
+  const text=await response.text();let data;try{data=JSON.parse(text)}catch{data=null}
+  if(!response.ok){
+   output.textContent='Serveren svarede HTTP '+response.status+'. '+(data?.error||data?.message||'Kontrollér JWT-indstillinger og Edge Function Logs.');return
+  }
+  if(!data||typeof data.connected!=='boolean')throw Error('Uventet svar fra serverfunktionen.');
+  if(data.connected&&data.status==='read_only_pilot'&&Number.isInteger(data.sessions_found)&&data.sessions_found>=0){
+   const pages=Number.isInteger(data.pages)?data.pages:'ukendt';
+   const period=Number.isInteger(data.period_days)?data.period_days:'ukendt';
+   const kwh=(typeof data.total_kwh==='number'&&Number.isFinite(data.total_kwh))?data.total_kwh.toLocaleString('da-DK',{maximumFractionDigits:3})+' kWh':'Ikke tilgængelig (feltnavne skal kontrolleres)';
+   const latest=(typeof data.latest_start==='string'&&!Number.isNaN(Date.parse(data.latest_start)))?new Date(data.latest_start).toLocaleString('da-DK'):'Ikke tilgængelig';
+   const measured=Number.isInteger(data.energy_sessions_found)?data.energy_sessions_found:'ukendt';
+   output.textContent='✅ Zaptec-data modtaget. Opladninger: '+data.sessions_found+' i de seneste '+period+' dage ('+pages+' sider). Samlet energi: '+kwh+' (kWh fundet for '+measured+' opladninger). Seneste start: '+latest+'. Ingen opladninger er gemt eller ændret.';
+  }else if(data.connected){
+   output.textContent='Serveren rapporterer en forbindelse, men har ikke bekræftet antal Zaptec-opladninger. Ingen data er gemt.';
+  }else{
+   output.textContent='Serverfunktionen svarede. Zaptec er IKKE tilsluttet endnu. '+(data.message||'Ingen opladninger hentet.');
+  }
+ }catch(error){output.textContent=error.name==='AbortError'?'Forbindelsen tog mere end 65 sekunder. Prøv igen.':'Kunne ikke teste: '+error.message}
+ finally{clearTimeout(timer);button.disabled=false}
+});
+
+// Normalize legacy model names without changing modern Enyaq 85/85x names.
+function normalizeSkodaModel(make,model){
+ if(make!=='Škoda'||!model)return model;
+ return String(model).replace(/^Enyaq\s+(?:iV\s*)?(50|60|80x?)\b/i,(_,variant)=>'Enyaq iV '+variant);
+}
+const fields={plate:'wPlate',name:'wName',make:'wMake',model:'wModel',year:'wYear',trim:'wTrim',charger:'wCharger',chargerModel:'wChargerModel',postcode:'wPostcode',area:'wArea',supplier:'wSupplier',agreement:'wAgreement',grid:'wGrid'};
+function showStep(){document.querySelectorAll('.step').forEach((el,i)=>el.classList.toggle('active',i===step));$('stepCount').textContent='Trin '+(step+1)+' af 5';$('back').disabled=step===0;$('next').textContent=step===4?'Gem og åbn appen':'Næste';$('wizardError').textContent=''}
+function values(){return Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,$(id).value.trim()]))}
+function validate(){const v=values();if(v.year&&(!/^[0-9]{4}$/.test(v.year)||Number(v.year)<2010||Number(v.year)>2040))return 'Årgang skal være fire cifre mellem 2010 og 2040.';if(v.plate&&!/^[A-Z0-9]{2,10}$/.test(v.plate.toUpperCase().replace(/\s/g,'')))return 'Kontrollér nummerpladen.';if(step===0&&(!v.name||!v.make||!v.model))return 'Udfyld navn, bilmærke og model.';if(step===1&&(!v.charger||!v.chargerModel))return 'Vælg ladestander og skriv model. Skriv ukendt, hvis du ikke kender modellen.';if(step===2&&(!v.area||!v.supplier||!v.agreement||!v.grid||v.postcode&&!/^\d{4}$/.test(v.postcode)))return 'Udfyld elområde, elselskab, elaftale og netselskab. Postnummer skal være fire cifre, hvis du angiver det.';if(step===4&&!$('wConfirm').checked)return 'Bekræft først, at dette er en lokal test.';return ''}
+// An authenticated server-side plate lookup is required. No browser-side API keys.
+// Configure this only after a trusted backend endpoint is deployed.
+const vehicleLookupEndpoint='';
+let plateLookupTimer=null,plateLookupAbort=null;
+const makeMap={'SKODA':'Škoda','ŠKODA':'Škoda','TESLA':'Tesla','KIA':'Kia','MERCEDES-BENZ':'Mercedes-Benz','MERCEDES':'Mercedes-Benz','VOLKSWAGEN':'Volkswagen','HYUNDAI':'Hyundai','BMW':'BMW','VOLVO':'Volvo'};
+async function autoPlateLookup(){
+ const plate=$('wPlate').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ $('wPlate').value=plate;
+ if(!plate){$('plateStatus').textContent='Nummerplade er valgfri. Du kan også selv vælge bilen.';return}
+ if(!/^[A-Z0-9]{2,10}$/.test(plate)){$('plateStatus').textContent='Kontrollér nummerpladen.';return}
+ if(!vehicleLookupEndpoint){$('plateStatus').textContent='Automatisk nummerpladeopslag er endnu ikke tilsluttet. Udfyld mærke, model og årgang nedenfor. Ingen ny side åbnes.';return}
+ if(plateLookupAbort)plateLookupAbort.abort();
+ const ctrl=new AbortController();plateLookupAbort=ctrl;
+ const timer=setTimeout(()=>ctrl.abort(),12000);
+ $('plateStatus').textContent='Henter biloplysninger…';
+ try{
+  const url=new URL(vehicleLookupEndpoint,location.href);
+  if(url.origin!==location.origin||url.protocol!=='https:')throw Error('Opslagstjenesten skal ligge på samme sikre domæne.');
+  url.searchParams.set('plate',plate);
+  const response=await fetch(url,{signal:ctrl.signal,credentials:'same-origin',cache:'no-store'});
+  if(!response.ok)throw Error('Opslagstjenesten svarede ikke korrekt.');
+  const data=await response.json();
+  if($('wPlate').value!==plate)return;
+  const make=makeMap[String(data.make||'').toUpperCase()]||'Andet';
+  if(!data.make||!data.model)throw Error('Mærke eller model mangler.');
+  $('wMake').value=make;$('wModel').value=normalizeSkodaModel(make,String(data.model).slice(0,80));updateCarModels($('wModel').value);
+  if(data.year&&Number(data.year)>=2010&&Number(data.year)<=2040)$('wYear').value=String(data.year);
+  if(data.variant)$('wTrim').value=String(data.variant).slice(0,80);
+  $('plateStatus').textContent='Biloplysninger hentet. Kontrollér, at de passer, før du fortsætter.';
+ }catch(error){if(!ctrl.signal.aborted)$('plateStatus').textContent='Kunne ikke hente bilen. Udfyld mærke, model og årgang manuelt.';}
+ finally{clearTimeout(timer)}
+}
+$('wPlate').addEventListener('input',()=>{clearTimeout(plateLookupTimer);plateLookupTimer=setTimeout(autoPlateLookup,650)});
+$('wPlate').addEventListener('blur',()=>{clearTimeout(plateLookupTimer);autoPlateLookup()});
+$('back').onclick=()=>{step=Math.max(0,step-1);showStep()};$('next').onclick=()=>{const error=validate();if(error){$('wizardError').textContent=error;return}if(step<4){step++;showStep();return}const v=values();v.model=normalizeSkodaModel(v.make,v.model);setup={...v,accountOwnerId:activeLocalId,photo:setup?.photo||null};try{saveScoped(key,setup)}catch{$('wizardError').textContent='Kunne ikke gemme. Kontrollér browserens lager.';return}openApp()};
+function fill(){if(!setup)return;setup.model=normalizeSkodaModel(setup.make,setup.model);setOptions($('wSupplier'),Object.keys(electricityProducts),'Vælg elselskab',setup.supplier||'');updateAgreement(setup.agreement||'');setOptions($('wGrid'),gridNames,'Vælg netselskab',setup.grid||'');for(const [k,id] of Object.entries(fields))$(id).value=setup[k]||'';updateCarModels(setup.model||'');updateChargerSuggestions()}
+let photoProcessing=false;
+const photoYield=()=>new Promise(resolve=>setTimeout(resolve,80));
+async function photoStage(text){$('photoStage').textContent=text;await photoYield()}
+
+function showPhotoPreview(){
+ const box=$('photoPreview');box.replaceChildren();
+ if(setup?.photo){const image=document.createElement('img');image.src=setup.photo;image.className='car-photo';image.alt='Bilbillede uden baggrund';box.append(image)}
+ else box.textContent='Intet billede valgt';
+}
+$('removePhoto').onclick=()=>{
+ if(photoProcessing)return;
+ if(!setup)return;
+ const previous=setup.photo;setup.photo=null;
+ try{saveScoped(key,setup);showPhotoPreview();$('photoMessage').textContent='Bilbilledet er fjernet.'}
+ catch(e){setup.photo=previous;$('photoMessage').textContent='Kunne ikke gemme ændringen.'}
+};
+$('wPhoto').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file||photoProcessing)return;
+ const status=$('photoMessage');
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>15000000){status.textContent='Vælg JPG, PNG eller WebP på højst 15 MB.';e.target.value='';return}
+ photoProcessing=true;$('photoProgress').hidden=false;$('wPhoto').disabled=true;$('next').disabled=true;$('back').disabled=true;
+ let url=null;
+ try{
+  status.textContent='Billedet behandles. Du kan se status herunder.';await photoStage('1/3 · Forbereder billedet…');
+  url=URL.createObjectURL(file);
+  const img=new Image();img.src=url;
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(Error('Billedet kunne ikke åbnes.'))});
+  const scale=Math.min(1,768/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Billedbehandling ikke tilgængelig.');
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const prepared=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!prepared)throw Error('Billedet kunne ikke forberedes.');
+  await photoStage('2/3 · Indlæser AI-modellen…');const module=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+  const removeBackground=module.removeBackground||module.default;
+  if(typeof removeBackground!=='function')throw Error('AI-modulet blev ikke indlæst.');
+  await photoStage('3/3 · Klargør dit billede…');
+  const transparent=await removeBackground(prepared,{model:'small'});
+  if(!(transparent instanceof Blob))throw Error('AI-behandlingen gav intet billede.');
+  const result=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(transparent)});
+  if(typeof result!=='string'||!result.startsWith('data:image/png'))throw Error('Resultatet er ikke en gennemsigtig PNG.');
+  if(result.length>3500000)throw Error('Billedet er for stort til lokal lagring. Prøv et mindre foto.');
+  const previous=setup?.photo;
+  const candidate={...(setup||{}),photo:result};
+  // Commit immediately, rather than waiting for the final wizard step.
+  try{saveScoped(key,candidate)}catch(e){throw Error('Der er ikke plads til billedet i browserens lager.')}
+  setup=candidate;showPhotoPreview();
+  status.textContent='Baggrunden er fjernet. Kun bilen vises på appens baggrund. Billedet er gemt.';
+ }catch(error){status.textContent='Kunne ikke fjerne baggrunden: '+(error?.message||'ukendt fejl')+'. Dit tidligere billede er bevaret. Prøv igen på Wi-Fi.'}
+ finally{$('photoProgress').hidden=true;if(url)URL.revokeObjectURL(url);e.target.value='';photoProcessing=false;$('wPhoto').disabled=false;$('next').disabled=false;$('back').disabled=step===0}
+};
+function render(){if(!setup||!activeLocalId||setup.accountOwnerId&&setup.accountOwnerId!==activeLocalId)return;setup.model=normalizeSkodaModel(setup.make,setup.model);const label=[setup.make,setup.model,setup.trim,setup.year].filter(Boolean).join(' ');$('homeCarTitle').textContent='Min '+setup.make;$('homeCarSubtitle').textContent=label;$('carInfo').textContent=label+(setup.plate?' · Nummerplade: '+setup.plate:'')+' · Dataforbindelse: ikke etableret i TEST 6.8';$('chargerInfo').textContent=[setup.charger,setup.chargerModel].filter(Boolean).join(' · ');$('chargerConnectionState').textContent='Ikke forbundet · '+setup.charger;$('carConnectionState').textContent='Ikke forbundet · '+setup.make;const ci=chargerCatalog[setup.charger];$('chargerStatus').textContent=ci?'Mulig teknologi: '+ci.method+'. '+ci.state+'. Status: ikke forbundet.':'Status: ikke forbundet. Manuel registrering tilgængelig.';$('priceInfo').textContent=setup.supplier+' · '+setup.agreement+' · '+setup.grid+' · '+setup.area+' · Ingen automatisk prisberegning endnu';$('setupInfo').textContent=setup.name+' · '+label+' · '+setup.charger+' '+setup.chargerModel+' · '+setup.postcode+' · '+setup.supplier+' / '+setup.grid;
+const photo=$('homePhoto');photo.replaceChildren();if(setup.photo){const img=document.createElement('img');img.src=setup.photo;img.alt='Mit bilbillede';img.className='car-photo';photo.className='';photo.append(img)}else{photo.className='placeholder';photo.textContent='Vælg eget bilbillede under Info → Rediger min opsætning'}
+const total=sessions.reduce((n,x)=>n+x.kwh,0),known=sessions.filter(x=>x.cost!==null),paid=known.reduce((n,x)=>n+x.cost,0);$('homeKwh').textContent=total.toLocaleString('da-DK',{maximumFractionDigits:2})+' kWh';$('homeCost').textContent=known.length?paid.toLocaleString('da-DK',{maximumFractionDigits:2})+' kr.':'Ukendt';$('homeLatest').textContent=sessions.length? sessions.at(-1).start.replace('T',' ')+' · '+sessions.at(-1).kwh+' kWh · '+(sessions.at(-1).cost===null?'Pris ukendt':sessions.at(-1).cost+' kr.'):'Ingen opladninger registreret endnu.';$('statsInfo').textContent=sessions.length+' opladninger · '+total.toLocaleString('da-DK')+' kWh · '+known.length+' med faktisk pris ('+paid.toLocaleString('da-DK')+' kr.)';$('history').replaceChildren();for(const x of sessions.slice().reverse().slice(0,100)){const d=document.createElement('div');d.className='entry';d.textContent=x.start.replace('T',' ')+' · '+x.kwh+' kWh · '+(x.cost===null?'Pris ukendt':x.cost+' kr.');$('history').append(d)}}
+function openApp(){if(!activeLocalId||!setup||setup.accountOwnerId&&setup.accountOwnerId!==activeLocalId)return;$('wizard').hidden=true;$('app').hidden=false;render()}
+$('editSetup').onclick=()=>{fill();showPhotoPreview();step=0;showStep();$('wConfirm').checked=false;$('app').hidden=true;$('wizard').hidden=false};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===b.dataset.page))});
+const dateInput=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes())};$('end').value=dateInput(new Date());$('start').value=dateInput(new Date(Date.now()-3600000));
+$('add').onclick=()=>{const a=$('start').value,b=$('end').value,raw=$('kwh').value,kwh=Number(raw),c=$('cost').value,cost=c===''?null:Number(c);if(!a||!b||!raw||!Number.isFinite(kwh)||kwh<=0||kwh>500||Date.parse(b)<=Date.parse(a)||Date.parse(b)-Date.parse(a)>36*3600000||cost!==null&&(!Number.isFinite(cost)||cost<0||cost>10000)){$('addStatus').textContent='Kontrollér tider, kWh og pris.';return}if(sessions.some(x=>x.start===a&&x.end===b)){$('addStatus').textContent='Opladningen findes allerede.';return}sessions.push({start:a,end:b,kwh,cost});try{saveScoped(sessionsKey,sessions);$('addStatus').textContent='Opladning gemt lokalt.';render()}catch{$('addStatus').textContent='Lagring fejlede. Ingen data gemt.'}};
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+$('export').onclick=()=>{const esc=x=>'"'+String(x??'').replaceAll('"','""')+'"';download('CMB_TEST_opladninger.csv','Start;Slut;kWh;FaktiskPrisDKK\r\n'+sessions.map(x=>[x.start,x.end,x.kwh,x.cost].map(esc).join(';')).join('\r\n'),'text/csv;charset=utf-8')};let pendingCsv=[];
+function resetCsv(){pendingCsv=[];$('csvConfirm').hidden=true;$('csvCancel').hidden=true;}
+function parseCsvLine(line,delimiter){const parts=[];let value='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++}else quoted=!quoted}else if(c===delimiter&&!quoted){parts.push(value.trim());value=''}else value+=c}parts.push(value.trim());return parts}
+function normalizedDate(value){const t=String(value||'').trim().replace(' ','T');return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(t)?t.slice(0,16):''}
+$('csvImport').addEventListener('change',async event=>{
+ resetCsv();const file=event.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>2000000)throw Error('CSV må højst fylde 2 MB.');
+  const text=(await file.text()).replace(/^\uFEFF/,'');const lines=text.split(/\r?\n/).filter(x=>x.trim());
+  if(lines.length<2||lines.length>5001)throw Error('CSV skal indeholde 1-5000 datarækker.');
+  const delimiter=lines[0].includes(';')?';':',';const headers=parseCsvLine(lines[0],delimiter).map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,''));
+  const index=(names)=>headers.findIndex(h=>names.includes(h));
+  const a=index(['start','startedat']),b=index(['slut','end','endedat']),c=index(['kwh','energykwh','energy']),d=index(['faktiskprisdkk','costdkk','cost','pris']);
+  if(a<0||b<0||c<0)throw Error('Kolonnerne Start, Slut og kWh mangler.');
+  let rejected=0,duplicates=0;const seen=new Set(sessions.map(x=>x.start+'|'+x.end));
+  for(const line of lines.slice(1)){
+   const row=parseCsvLine(line,delimiter);const start=normalizedDate(row[a]),end=normalizedDate(row[b]);
+   const kwh=Number(String(row[c]||'').replace(',','.'));const raw=d<0?'':String(row[d]||'').trim(),cost=raw===''?null:Number(raw.replace(',','.'));
+   if(!start||!end||!Number.isFinite(kwh)||kwh<=0||kwh>500||Date.parse(end)<=Date.parse(start)||Date.parse(end)-Date.parse(start)>36*3600000||cost!==null&&(!Number.isFinite(cost)||cost<0||cost>10000)){rejected++;continue}
+   const id=start+'|'+end;if(seen.has(id)){duplicates++;continue}seen.add(id);pendingCsv.push({start,end,kwh,cost});
+  }
+  $('csvImportStatus').textContent=pendingCsv.length+' nye opladninger klar til import, '+duplicates+' dubletter og '+rejected+' ugyldige rækker. Ingen data gemt endnu.';
+  $('csvConfirm').hidden=!pendingCsv.length;$('csvCancel').hidden=!pendingCsv.length;
+ }catch(e){$('csvImportStatus').textContent='Importfejl: '+e.message}
+ finally{event.target.value=''}
+});
+$('csvConfirm').onclick=()=>{
+ if(!pendingCsv.length)return;
+ const count=pendingCsv.length,previous=sessions;
+ try{const merged=previous.concat(pendingCsv);saveScoped(sessionsKey,merged);sessions=merged;resetCsv();render();$('csvImportStatus').textContent=count+' opladninger importeret og gemt lokalt.'}
+ catch(e){$('csvImportStatus').textContent='Kunne ikke gemme importen. Eksisterende data er bevaret.'}
+};
+$('csvCancel').onclick=()=>{resetCsv();$('csvImportStatus').textContent='Import annulleret. Ingen data ændret.'};
+$('exportSetup').onclick=()=>download('CMB_TEST_opsaetning.json',JSON.stringify({...setup,photo:undefined},null,2),'application/json');
+if(setup&&setup.name&&setup.make&&setup.model&&setup.charger&&setup.chargerModel&&setup.area&&setup.supplier&&setup.agreement&&setup.grid)openApp();else{fill();showPhotoPreview();showStep()}
+})();
+</script></body></html>
